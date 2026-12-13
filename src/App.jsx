@@ -44,10 +44,10 @@ import FoundingMember from "./pages/FoundingMember.jsx";
 // MEMBERSHIP COMPONENTS
 // =========================================
 
+import Donate from "./pages/Donate.jsx";
 import Membership from "./membership-temp/Membership.jsx";
 import MembershipStatus from "./membership-temp/MembershipStatus.jsx";
 import Payment from "./membership-temp/Payment.jsx";
-import Admin from "./membership-temp/Admin.jsx";
 
 // =========================================
 // ADMIN DASHBOARD COMPONENTS
@@ -56,6 +56,19 @@ import Admin from "./membership-temp/Admin.jsx";
 import AdminLayout from "./admin/layouts/AdminLayout.jsx";
 import Dashboard from "./admin/pages/Dashboard.jsx";
 import AdminLogin from "./admin/pages/AdminLogin.jsx";
+import Members from "./admin/pages/Members.jsx";
+import MembershipApplications from "./admin/pages/MembershipApplications.jsx";
+import Settings from "./admin/pages/Settings.jsx";
+import Account from "./admin/pages/Account.jsx";
+import Reports from "./admin/pages/Reports.jsx";
+import Notices from "./admin/pages/Notices.jsx";
+import AdminEvents from "./admin/pages/AdminEvents.jsx";
+import Donations from "./admin/pages/Donations.jsx";
+import AdminAccess from "./admin/pages/AdminAccess.jsx";
+import {
+  RequestAdminAccess,
+  AcceptAdminInvitation,
+} from "./admin/pages/AdminAccessPublic.jsx";
 
 // =========================================
 // MEMBER COMPONENTS
@@ -113,29 +126,6 @@ function PublicLayout() {
 
       <Footer />
     </>
-  );
-}
-
-// =========================================
-// ADMIN PLACEHOLDER PAGES
-// =========================================
-
-function AdminPlaceholder({ title }) {
-  return (
-    <section className="admin-placeholder">
-      <div className="admin-page-heading">
-        <p className="admin-eyebrow">
-          ALUMNI ASSOCIATION
-        </p>
-
-        <h1>{title}</h1>
-
-        <p>
-          This section is being prepared. Its management
-          features will be connected in upcoming steps.
-        </p>
-      </div>
-    </section>
   );
 }
 
@@ -217,6 +207,11 @@ function App() {
           />
 
           <Route
+            path="/donate"
+            element={<Donate />}
+          />
+
+          <Route
             path="/membership"
             element={<Membership />}
           />
@@ -252,6 +247,16 @@ function App() {
           element={<AdminLogin />}
         />
 
+        <Route
+          path="/admin/request-access"
+          element={<RequestAdminAccess />}
+        />
+
+        <Route
+          path="/admin/accept-invitation"
+          element={<AcceptAdminInvitation />}
+        />
+
         {/* =================================
             ADMIN DASHBOARD
         ================================= */}
@@ -268,66 +273,48 @@ function App() {
 
           <Route
             path="members"
-            element={
-              <AdminPlaceholder title="Members" />
-            }
+            element={<Members />}
           />
 
           <Route
             path="membership"
-            element={
-              <AdminPlaceholder title="Membership Management" />
-            }
+            element={<MembershipApplications />}
           />
 
           <Route
             path="donations"
-            element={
-              <AdminPlaceholder title="Donations" />
-            }
+            element={<Donations />}
           />
 
           <Route
             path="events"
-            element={
-              <AdminPlaceholder title="Events" />
-            }
+            element={<AdminEvents />}
           />
 
           <Route
             path="notices"
-            element={
-              <AdminPlaceholder title="Notices" />
-            }
+            element={<Notices />}
           />
 
           <Route
             path="admins"
-            element={
-              <AdminPlaceholder title="Admin Access" />
-            }
+            element={<AdminAccess />}
           />
 
           <Route
             path="reports"
-            element={
-              <AdminPlaceholder title="Reports" />
-            }
+            element={<Reports />}
           />
 
           <Route
             path="settings"
-            element={
-              <AdminPlaceholder title="Settings" />
-            }
+            element={<Settings />}
           />
 
-          {/* OLD MEMBERSHIP ADMIN DEMO */}
           <Route
-            path="memberships"
-            element={<Admin />}
+            path="account"
+            element={<Account />}
           />
-
         </Route>
 
         {/* =================================

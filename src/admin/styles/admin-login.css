@@ -157,6 +157,44 @@
   opacity: 0.6;
 }
 
+.admin-login-input-wrapper textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 90px;
+  padding: 14px 0;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: #233d4d;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.admin-login-success {
+  padding: 12px 14px;
+  border: 1px solid #54816a;
+  border-radius: 9px;
+  color: #3f6b55;
+  background: #eef5f0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-login-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.admin-login-links a {
+  color: #8a6d3b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .admin-password-toggle {
   border: none;
   background: transparent;

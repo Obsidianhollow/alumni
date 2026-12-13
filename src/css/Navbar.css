@@ -303,6 +303,8 @@
   cursor: pointer;
   border-radius: 3px;
   transition: all 0.25s ease;
+  text-decoration: none;
+  text-align: center;
 }
 
 .login-button {
@@ -518,6 +520,8 @@
   cursor: pointer;
   border-radius: 3px;
   transition: all 0.25s ease;
+  text-decoration: none;
+  text-align: center;
 }
 
 .mobile-login-button {

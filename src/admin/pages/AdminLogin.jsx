@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -14,7 +14,7 @@ import {
 import "../styles/admin-login.css";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+  import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 function AdminLogin() {
   const navigate = useNavigate();
@@ -219,6 +219,10 @@ function AdminLogin() {
             </button>
 
           </form>
+
+          <div className="admin-login-links">
+            <Link to="/admin/request-access">Need admin access? Request it</Link>
+          </div>
 
           <div className="admin-login-security">
             <ShieldCheck size={17} />

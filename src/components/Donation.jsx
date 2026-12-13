@@ -1,16 +1,16 @@
 
-import React from "react";
+import { Link } from "react-router-dom";
 import "../css/Donation.css";
 
-const createSampleQR = () => {
+// Decorative only. Not a payment code, so it cannot be scanned.
+const FAKE_QR_CELLS = (() => {
   const size = 25;
+  const cells = [];
 
-  const isFinderPattern = (row, col, startRow, startCol) => {
+  const finder = (row, col, startRow, startCol) => {
     const r = row - startRow;
     const c = col - startCol;
-
-    if (r < 0 || r > 6 || c < 0 || c > 6) return null;
-
+    if (r < 0 || r > 6 || c < 0 || c > 6) return false;
     return (
       r === 0 ||
       r === 6 ||
@@ -20,25 +20,20 @@ const createSampleQR = () => {
     );
   };
 
-  return Array.from({ length: size * size }, (_, index) => {
-    const row = Math.floor(index / size);
-    const col = index % size;
+  for (let row = 0; row < size; row += 1) {
+    for (let col = 0; col < size; col += 1) {
+      const filled =
+        finder(row, col, 0, 0) ||
+        finder(row, col, 0, size - 7) ||
+        finder(row, col, size - 7, 0) ||
+        ((row * 17 + col * 13 + row * col * 7) % 11) < 5;
 
-    const patterns = [
-      isFinderPattern(row, col, 0, 0),
-      isFinderPattern(row, col, 0, 18),
-      isFinderPattern(row, col, 18, 0),
-    ];
+      if (filled) cells.push(`${col},${row}`);
+    }
+  }
 
-    const finder = patterns.find((pattern) => pattern !== null);
-
-    return finder !== undefined
-      ? finder
-      : ((row * 17 + col * 13 + row * col * 7) % 11) < 5;
-  });
-};
-
-const sampleQR = createSampleQR();
+  return cells;
+})();
 
 function Donation() {
   return (
@@ -130,36 +125,26 @@ function Donation() {
               <h3>Scan & Donate</h3>
 
               <p>
-                Use your preferred UPI application to scan the
-                authorised donation QR code.
+                Use the button to donate with UPI and choose your amount.
               </p>
             </div>
 
-            <div className="donation-qr-wrapper">
-              <div className="donation-qr-grid">
+            <div className="donation-scan">
+              <svg
+                className="donation-fake-qr"
+                viewBox="0 0 25 25"
+                aria-hidden="true"
+              >
+                {FAKE_QR_CELLS.map((cell) => {
+                  const [col, row] = cell.split(",");
+                  return <rect key={cell} x={col} y={row} width="1" height="1" />;
+                })}
+              </svg>
 
-                {sampleQR.map((filled, index) => (
-                  <span
-                    key={index}
-                    className={filled ? "qr-dark" : "qr-light"}
-                  />
-                ))}
-
-                <div className="donation-qr-stamp">
-                  SAMPLE
-                </div>
-
-              </div>
+              <Link to="/donate" className="donation-upi-link">
+                Click here to donate
+              </Link>
             </div>
-
-            <div className="donation-sample-warning">
-              SAMPLE QR — NOT FOR PAYMENT
-            </div>
-
-            <p className="donation-qr-caption">
-              Replace this sample with the official, verified
-              association donation QR code before publishing.
-            </p>
 
           </div>
         </div>
@@ -175,10 +160,10 @@ function Donation() {
             <h4>Important Notice</h4>
 
             <p>
-              This QR code and bank account are strictly for donations
-              to the Alumni Association. Payments made for any other
-              purpose will not be accepted. The school will not be
-              responsible for such payments.
+              This bank account and the UPI donation page are strictly
+              for donations to the Alumni Association. Payments made
+              for any other purpose will not be accepted. The school
+              will not be responsible for such payments.
             </p>
           </div>
 

@@ -1,53 +1,10 @@
 
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../css/Events.css";
+import { presentEvent } from "../events/presentEvent.js";
 
-// =========================================
-// HOMEPAGE EVENTS DATA
-// =========================================
-
-const events = [
-  {
-    month: "DEC",
-    day: "16",
-    year: "2023",
-    category: "PAST ALUMNI MEET",
-    title: "Alumni Meet Retrace 2023",
-    description:
-      "A milestone in the journey of our alumni community.",
-    status: "PAST EVENT",
-  },
-  {
-    month: "DEC",
-    day: "21",
-    year: "2024",
-    category: "PAST ALUMNI MEET",
-    title: "Alumni Meet Retrace 2024",
-    description:
-      "Another chapter in the story of our alumni community.",
-    status: "PAST EVENT",
-  },
-  {
-    month: "JAN",
-    day: "24",
-    year: "2026",
-    category: "ALUMNI MEET",
-    title: "Alumni Meet Retrace 2026",
-    description:
-      "A celebration of shared memories, familiar faces and the connections that bring our alumni community together.",
-    status: "PAST EVENT",
-  },
-  {
-    month: "JAN",
-    day: "09",
-    year: "2027",
-    category: "UPCOMING ALUMNI MEET",
-    title: "Alumni Meet Retrace 2027",
-    description:
-      "The next chapter of our alumni journey. Another opportunity to reconnect and create new memories.",
-    status: "UPCOMING EVENT",
-  },
-];
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 // =========================================
 // ARROW ICON
@@ -76,6 +33,17 @@ function ArrowIcon() {
 // =========================================
 
 function Events() {
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/events`)
+      .then((response) => response.json())
+      .then((result) =>
+        setEvents(result.success ? result.data.map(presentEvent) : [])
+      )
+      .catch(() => setEvents([]));
+  }, []);
+
   return (
     <section id="events" className="events-section">
       <div className="container-custom">
@@ -114,7 +82,7 @@ function Events() {
           {events.map((event) => (
             <article
               className="event-card"
-              key={`${event.title}-${event.year}`}
+              key={event.id}
             >
 
               {/* EVENT DATE */}

@@ -19,7 +19,7 @@ import {
 import "./MemberRegister.css";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+  import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 const initialForm = {
   fullName: "",
@@ -123,22 +123,22 @@ function MemberRegister() {
             REGISTRATION RECEIVED
           </span>
 
-          <h1>Application Submitted!</h1>
+          <h1>Account Created!</h1>
 
           <p>
             Thank you for joining our Alumni Association.
-            Your registration has been successfully submitted.
+            Your account is ready and you can log in now.
           </p>
 
           <div className="member-pending-notice">
             <ShieldCheck size={22} />
 
             <div>
-              <strong>Awaiting Admin Approval</strong>
+              <strong>Next: Apply for Membership</strong>
               <p>
-                Your account is currently pending review.
-                You will be able to access your member account
-                after an administrator approves your application.
+                Log in, fill the membership form and pay the fee.
+                Your membership becomes active once an
+                administrator approves it.
               </p>
             </div>
           </div>
@@ -208,7 +208,7 @@ function MemberRegister() {
 
         <div className="member-register-sidebar-footer">
           <ShieldCheck size={17} />
-          Secure registration with admin approval
+          Membership activated after admin approval
         </div>
 
       </aside>
@@ -469,9 +469,9 @@ function MemberRegister() {
               <ShieldCheck size={20} />
 
               <p>
-                Your registration will be reviewed by the Alumni
-                Association administration. Account access will
-                be provided only after approval.
+                You can log in right after registering. Membership
+                is activated only after the Alumni Association
+                administration approves your application.
               </p>
             </div>
 

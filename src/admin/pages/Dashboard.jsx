@@ -1,113 +1,114 @@
-
+import { useEffect, useState } from "react";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import {
   Users,
   UserCheck,
   UserPlus,
   Wallet,
-  CalendarDays,
   ArrowUpRight,
-  ArrowDownRight,
   Clock3,
   CheckCircle2,
   CircleAlert,
   TrendingUp,
-  MoreHorizontal,
   GraduationCap,
   CreditCard,
+  XCircle,
 } from "lucide-react";
 
-const statistics = [
-  {
-    title: "Total Alumni",
-    value: "2,450",
-    change: "+12.8%",
-    positive: true,
-    description: "Compared to last month",
-    icon: Users,
-    color: "blue",
-  },
-  {
-    title: "Active Members",
-    value: "1,840",
-    change: "+8.2%",
-    positive: true,
-    description: "Compared to last month",
-    icon: UserCheck,
-    color: "green",
-  },
-  {
-    title: "Pending Approvals",
-    value: "126",
-    change: "+4.3%",
-    positive: false,
-    description: "Awaiting review",
-    icon: UserPlus,
-    color: "orange",
-  },
-  {
-    title: "Total Donations",
-    value: "₹4.85L",
-    change: "+18.6%",
-    positive: true,
-    description: "Compared to last month",
-    icon: Wallet,
-    color: "gold",
-  },
-];
-
-const activities = [
-  {
-    name: "Aarav Sharma",
-    action: "submitted a membership application",
-    time: "10 minutes ago",
-    initials: "AS",
-    type: "membership",
-  },
-  {
-    name: "Priya Das",
-    action: "registered for an upcoming event",
-    time: "35 minutes ago",
-    initials: "PD",
-    type: "event",
-  },
-  {
-    name: "Rahul Verma",
-    action: "submitted a donation",
-    time: "1 hour ago",
-    initials: "RV",
-    type: "donation",
-  },
-  {
-    name: "Sneha Roy",
-    action: "completed her alumni profile",
-    time: "3 hours ago",
-    initials: "SR",
-    type: "profile",
-  },
-];
-
-const pendingTasks = [
-  {
-    title: "Membership applications",
-    count: 18,
-    description: "Applications waiting for approval",
-    icon: Users,
-  },
-  {
-    title: "Payment verification",
-    count: 12,
-    description: "Payments waiting for verification",
-    icon: CreditCard,
-  },
-  {
-    title: "Event registrations",
-    count: 8,
-    description: "Registrations requiring attention",
-    icon: CalendarDays,
-  },
-];
+import {
+  adminRequest,
+  formatCurrency,
+  getInitials,
+  timeAgo,
+  PAYMENT_STATUS_LABELS,
+} from "../api.js";
 
 function Dashboard() {
+  const navigate = useNavigate();
+  const { admin } = useOutletContext();
+
+  const [stats, setStats] = useState(null);
+  const [recent, setRecent] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    Promise.all([
+      adminRequest("/api/membership/admin/stats"),
+      adminRequest("/api/membership/admin/applications?limit=5"),
+    ])
+      .then(([statsData, recentData]) => {
+        setStats(statsData);
+        setRecent(recentData.applications);
+      })
+      .catch((err) => setError(err.message));
+  }, []);
+
+  if (error) {
+    return <div className="admin-alert admin-alert-error">{error}</div>;
+  }
+
+  if (!stats) {
+    return <div className="admin-empty">Loading dashboard...</div>;
+  }
+
+  const activePercent = stats.totalAccounts
+    ? Math.round((stats.activeMembers / stats.totalAccounts) * 100)
+    : 0;
+
+  const statistics = [
+    {
+      title: "Registered Accounts",
+      value: stats.totalAccounts,
+      description: "Alumni who created an account",
+      icon: Users,
+      color: "blue",
+    },
+    {
+      title: "Active Members",
+      value: stats.activeMembers,
+      description: "Paid and approved memberships",
+      icon: UserCheck,
+      color: "green",
+    },
+    {
+      title: "Pending Applications",
+      value: stats.applications.pending,
+      description: "Awaiting admin review",
+      icon: UserPlus,
+      color: "orange",
+    },
+    {
+      title: "Membership Revenue",
+      value: formatCurrency(stats.revenue),
+      description: "From verified payments",
+      icon: Wallet,
+      color: "gold",
+    },
+  ];
+
+  const pendingTasks = [
+    {
+      title: "Ready for approval",
+      count: stats.readyForApproval,
+      description: "Paid applications waiting for approval",
+      icon: Users,
+      filter: "ready",
+    },
+    {
+      title: "Payment verification",
+      count: stats.paymentsAwaitingVerification,
+      description: "Payments waiting for verification",
+      icon: CreditCard,
+      filter: "payment",
+    },
+  ];
+
+  const breakdown = [
+    { label: "Approved", count: stats.applications.approved, icon: CheckCircle2 },
+    { label: "Pending", count: stats.applications.pending, icon: Clock3 },
+    { label: "Rejected", count: stats.applications.rejected, icon: XCircle },
+  ];
+
   return (
     <div className="dashboard-page">
 
@@ -119,7 +120,7 @@ function Dashboard() {
             ALUMNI ASSOCIATION
           </span>
 
-          <h2>Good to see you, Raj!</h2>
+          <h2>Good to see you, {admin.fullName.split(" ")[0]}!</h2>
 
           <p>
             Here's what's happening across your alumni network today.
@@ -136,9 +137,6 @@ function Dashboard() {
       <section className="dashboard-stats">
         {statistics.map((stat) => {
           const Icon = stat.icon;
-          const ChangeIcon = stat.positive
-            ? ArrowUpRight
-            : ArrowDownRight;
 
           return (
             <article
@@ -149,29 +147,12 @@ function Dashboard() {
                 <div className="stat-icon">
                   <Icon size={21} />
                 </div>
-
-                <button
-                  className="stat-more"
-                  type="button"
-                  aria-label={`More options for ${stat.title}`}
-                >
-                  <MoreHorizontal size={20} />
-                </button>
               </div>
 
               <p className="stat-title">{stat.title}</p>
 
               <div className="stat-value-row">
                 <h3>{stat.value}</h3>
-
-                <span
-                  className={`stat-change ${
-                    stat.positive ? "positive" : "negative"
-                  }`}
-                >
-                  <ChangeIcon size={14} />
-                  {stat.change}
-                </span>
               </div>
 
               <span className="stat-description">
@@ -185,43 +166,50 @@ function Dashboard() {
       {/* Main dashboard grid */}
       <section className="dashboard-main-grid">
 
-        {/* Recent activities */}
+        {/* Recent applications */}
         <article className="dashboard-panel activity-panel">
           <div className="panel-heading">
             <div>
-              <h3>Recent Activity</h3>
-              <p>Latest updates from your alumni network</p>
+              <h3>Recent Applications</h3>
+              <p>Latest membership applications</p>
             </div>
 
-            <button type="button" className="panel-action">
+            <button
+              type="button"
+              className="panel-action"
+              onClick={() => navigate("/admin/membership")}
+            >
               View all
               <ArrowUpRight size={15} />
             </button>
           </div>
 
           <div className="activity-list">
-            {activities.map((activity, index) => (
-              <div className="activity-item" key={index}>
-                <div className={`activity-avatar activity-${activity.type}`}>
-                  {activity.initials}
+            {recent.length === 0 && (
+              <div className="admin-empty">No applications yet.</div>
+            )}
+
+            {recent.map((application) => (
+              <div className="activity-item" key={application._id}>
+                <div className="activity-avatar">
+                  {getInitials(application.fullName)}
                 </div>
 
                 <div className="activity-content">
                   <p>
-                    <strong>{activity.name}</strong>{" "}
-                    {activity.action}
+                    <strong>{application.fullName}</strong>{" "}
+                    submitted a membership application
                   </p>
 
-                  <span>{activity.time}</span>
+                  <span>
+                    {timeAgo(application.createdAt)} ·{" "}
+                    {PAYMENT_STATUS_LABELS[application.payment?.paymentStatus]}
+                  </span>
                 </div>
 
-                <button
-                  type="button"
-                  className="activity-more"
-                  aria-label="Activity options"
-                >
-                  <MoreHorizontal size={19} />
-                </button>
+                <span className={`admin-badge badge-${application.applicationStatus}`}>
+                  {application.applicationStatus}
+                </span>
               </div>
             ))}
           </div>
@@ -243,7 +231,14 @@ function Dashboard() {
               const Icon = task.icon;
 
               return (
-                <div className="pending-item" key={task.title}>
+                <button
+                  type="button"
+                  className="pending-item pending-item-button"
+                  key={task.title}
+                  onClick={() =>
+                    navigate(`/admin/membership?filter=${task.filter}`)
+                  }
+                >
                   <div className="pending-icon">
                     <Icon size={19} />
                   </div>
@@ -254,7 +249,7 @@ function Dashboard() {
                   </div>
 
                   <span className="pending-count">{task.count}</span>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -273,7 +268,7 @@ function Dashboard() {
           <div className="panel-heading">
             <div>
               <h3>Membership Overview</h3>
-              <p>Alumni membership distribution</p>
+              <p>Active members out of registered accounts</p>
             </div>
 
             <TrendingUp size={20} className="growth-icon" />
@@ -281,13 +276,13 @@ function Dashboard() {
 
           <div className="membership-summary">
             <div>
-              <h2>1,840</h2>
+              <h2>{stats.activeMembers}</h2>
               <span>Active Members</span>
             </div>
 
             <div className="membership-percentage">
-              <span>75.1%</span>
-              <small>of total alumni</small>
+              <span>{activePercent}%</span>
+              <small>of registered accounts</small>
             </div>
           </div>
 
@@ -295,63 +290,36 @@ function Dashboard() {
             className="membership-progress"
             role="progressbar"
             aria-label="Active alumni membership"
-            aria-valuenow={75}
+            aria-valuenow={activePercent}
             aria-valuemin={0}
             aria-valuemax={100}
           >
-            <span />
-          </div>
-
-          <div className="membership-legend">
-            <span>
-              <i className="legend-active" />
-              Active
-            </span>
-
-            <span>
-              <i className="legend-pending" />
-              Pending
-            </span>
-
-            <span>
-              <i className="legend-inactive" />
-              Inactive
-            </span>
+            <span style={{ width: `${activePercent}%` }} />
           </div>
         </article>
 
-        <article className="dashboard-panel event-panel">
+        <article className="dashboard-panel">
           <div className="panel-heading">
             <div>
-              <h3>Upcoming Events</h3>
-              <p>Stay informed about alumni activities</p>
-            </div>
-
-            <CalendarDays size={20} className="event-heading-icon" />
-          </div>
-
-          <div className="event-highlight">
-            <div className="event-date-box">
-              <span>DEC</span>
-              <strong>12</strong>
-            </div>
-
-            <div className="event-info">
-              <strong>Annual Alumni Meet</strong>
-              <span>Annual networking gathering</span>
-              <small>Haldia Institute of Technology</small>
+              <h3>Application Breakdown</h3>
+              <p>{stats.applications.total} applications in total</p>
             </div>
           </div>
 
-          <div className="event-footer">
-            <span>
-              <UserCheck size={15} />
-              148 registrations
-            </span>
+          <div className="pending-list">
+            {breakdown.map(({ label, count, icon: Icon }) => (
+              <div className="pending-item" key={label}>
+                <div className="pending-icon">
+                  <Icon size={19} />
+                </div>
 
-            <span className="event-status">
-              Upcoming
-            </span>
+                <div className="pending-details">
+                  <strong>{label}</strong>
+                </div>
+
+                <span className="pending-count">{count}</span>
+              </div>
+            ))}
           </div>
         </article>
       </section>

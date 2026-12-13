@@ -1,73 +1,10 @@
 
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../css/EventsPage.css";
+import { presentEvent } from "../events/presentEvent.js";
 
-// =========================================
-// EVENT HISTORY DATA
-// =========================================
-
-const eventHistory = [
-  {
-    number: "01",
-    yearLabel: "2023",
-    month: "DECEMBER",
-    day: "16",
-    title: "Alumni Meet Retrace 2023",
-    imageHeading: "A Journey Begins",
-    category: "THE BEGINNING",
-    image: "/images/events/retrace-2023.jpg",
-    description:
-      "A gathering that brought our alumni community together and celebrated the memories, friendships and connections that make our school special.",
-    time: "Details to be updated",
-    venue: "Details to be updated",
-    status: "PAST EVENT",
-  },
-  {
-    number: "02",
-    yearLabel: "2024",
-    month: "DECEMBER",
-    day: "21",
-    title: "Alumni Meet Retrace 2024",
-    imageHeading: "Stronger Together",
-    category: "ANOTHER CHAPTER",
-    image: "/images/events/retrace-2024.jpg",
-    description:
-      "Another memorable chapter in our alumni journey. A time to reconnect with old friends, revisit familiar memories and strengthen lifelong bonds.",
-    time: "Details to be updated",
-    venue: "Details to be updated",
-    status: "PAST EVENT",
-  },
-  {
-    number: "03",
-    yearLabel: "2026",
-    month: "JANUARY",
-    day: "24",
-    title: "Alumni Meet Retrace 2026",
-    imageHeading: "Campus Moments",
-    category: "MEMORIES THAT STAY",
-    image: "/images/events/retrace-2026.jpg",
-    description:
-      "A celebration of shared memories, familiar faces and the special connection that continues to unite generations of our school community.",
-    time: "Details to be updated",
-    venue: "Details to be updated",
-    status: "PAST EVENT",
-  },
-  {
-    number: "04",
-    yearLabel: "2027",
-    month: "JANUARY",
-    day: "09",
-    title: "Alumni Meet Retrace 2027",
-    imageHeading: "The Story Continues",
-    category: "UPCOMING GATHERING",
-    image: "/images/events/retrace-2027.jpg",
-    description:
-      "The next chapter of our alumni journey is waiting to unfold. Another opportunity to reconnect, celebrate our roots and create new memories together.",
-    time: "To be announced",
-    venue: "To be announced",
-    status: "UPCOMING EVENT",
-  },
-];
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 // =========================================
 // ARROW ICON
@@ -95,6 +32,17 @@ function ArrowIcon() {
 // =========================================
 
 function EventsPage() {
+  const [eventHistory, setEventHistory] = useState([]);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/events`)
+      .then((response) => response.json())
+      .then((result) =>
+        setEventHistory(result.success ? result.data.map(presentEvent) : [])
+      )
+      .catch(() => setEventHistory([]));
+  }, []);
+
   return (
     <div className="events-page">
 
@@ -134,7 +82,7 @@ function EventsPage() {
             className={`events-history-row ${
               index % 2 !== 0 ? "image-right" : "image-left"
             }`}
-            key={event.number}
+            key={event.id}
           >
 
             {/* EVENT IMAGE */}
@@ -157,7 +105,7 @@ function EventsPage() {
 
                 <div className="events-image-top">
                   <span>RETRACE</span>
-                  <span>{event.yearLabel}</span>
+                  <span>{event.year}</span>
                 </div>
 
                 <div className="events-image-heading">
@@ -195,9 +143,9 @@ function EventsPage() {
 
               {/* DATE */}
               <div className="events-history-date">
-                <span>{event.month}</span>
+                <span>{event.monthLong}</span>
                 <strong>{event.day}</strong>
-                <span>{event.yearLabel}</span>
+                <span>{event.year}</span>
               </div>
 
               {/* TITLE */}
