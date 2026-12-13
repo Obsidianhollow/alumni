@@ -429,3 +429,137 @@
 .hero-overlay {
   opacity: 0.85;
 }
+
+/* =========================================
+   HERO — RESPONSIVE REFINEMENTS
+========================================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .hero-content .hero-small-title,
+  .hero-content .hero-eyebrow {
+    white-space: normal;
+    max-width: 90%;
+    font-size: clamp(11px, 1.5vw, 14px);
+  }
+
+  .hero-content h1,
+  .hero-content .hero-title {
+    white-space: normal;
+    max-width: 90%;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .hero-content p {
+    max-width: 85%;
+    white-space: normal;
+    text-wrap: pretty;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .hero-carousel {
+    height: 75svh;
+    min-height: 500px;
+    max-height: 680px;
+  }
+
+  .hero-content {
+    padding: 35px 52px 75px;
+  }
+
+  .hero-content .hero-small-title,
+  .hero-content .hero-eyebrow {
+    max-width: 100%;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .hero-content h1,
+  .hero-content .hero-title {
+    max-width: 100%;
+    font-size: clamp(36px, 9vw, 54px);
+    line-height: 1.12;
+    margin-bottom: 18px;
+    text-wrap: balance;
+  }
+
+  .hero-content p {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 25px;
+  }
+
+  .hero-content .hero-button {
+    max-width: 100%;
+    padding: 13px 20px;
+    font-size: 13px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hero-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+  }
+
+  .hero-arrow-left,
+  .hero-arrow.prev {
+    left: 8px;
+  }
+
+  .hero-arrow-right,
+  .hero-arrow.next {
+    right: 8px;
+  }
+
+  .hero-dots {
+    bottom: 18px;
+    gap: 9px;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+  .hero-carousel {
+    min-height: 480px;
+  }
+
+  .hero-content {
+    padding-inline: 46px;
+  }
+
+  .hero-content h1,
+  .hero-content .hero-title {
+    font-size: clamp(33px, 9vw, 42px);
+  }
+
+  .hero-content p {
+    font-size: 13px;
+  }
+
+  .hero-content .hero-small-title,
+  .hero-content .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide img {
+    animation: none;
+  }
+}

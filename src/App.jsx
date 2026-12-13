@@ -1,15 +1,17 @@
 
 import { useEffect } from "react";
+
 import {
   BrowserRouter,
   Routes,
   Route,
   Link,
+  Outlet,
   useLocation,
 } from "react-router-dom";
 
 // =========================================
-// LAYOUT COMPONENTS
+// PUBLIC WEBSITE COMPONENTS
 // =========================================
 
 import TopBarTemp from "./components/TopBarTemp.jsx";
@@ -27,7 +29,7 @@ import Donation from "./components/Donation.jsx";
 import Gallery from "./components/Gallery.jsx";
 
 // =========================================
-// PAGE COMPONENTS
+// PUBLIC PAGE COMPONENTS
 // =========================================
 
 import About from "./components/About.jsx";
@@ -48,6 +50,20 @@ import Payment from "./membership-temp/Payment.jsx";
 import Admin from "./membership-temp/Admin.jsx";
 
 // =========================================
+// ADMIN DASHBOARD COMPONENTS
+// =========================================
+
+import AdminLayout from "./admin/layouts/AdminLayout.jsx";
+import Dashboard from "./admin/pages/Dashboard.jsx";
+import AdminLogin from "./admin/pages/AdminLogin.jsx";
+
+// =========================================
+// MEMBER COMPONENTS
+// =========================================
+
+import MemberRegister from "./pages/MemberRegister.jsx";
+
+// =========================================
 // SCROLL TO TOP
 // =========================================
 
@@ -66,7 +82,7 @@ function ScrollToTop() {
 }
 
 // =========================================
-// HOME PAGE
+// PUBLIC HOME PAGE
 // =========================================
 
 function Home() {
@@ -82,6 +98,48 @@ function Home() {
 }
 
 // =========================================
+// PUBLIC WEBSITE LAYOUT
+// =========================================
+
+function PublicLayout() {
+  return (
+    <>
+      <TopBarTemp />
+      <Navbar />
+
+      <main>
+        <Outlet />
+      </main>
+
+      <Footer />
+    </>
+  );
+}
+
+// =========================================
+// ADMIN PLACEHOLDER PAGES
+// =========================================
+
+function AdminPlaceholder({ title }) {
+  return (
+    <section className="admin-placeholder">
+      <div className="admin-page-heading">
+        <p className="admin-eyebrow">
+          ALUMNI ASSOCIATION
+        </p>
+
+        <h1>{title}</h1>
+
+        <p>
+          This section is being prepared. Its management
+          features will be connected in upcoming steps.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// =========================================
 // 404 PAGE
 // =========================================
 
@@ -90,7 +148,11 @@ function NotFound() {
     <section className="not-found-page">
       <h1>404</h1>
       <h2>Page Not Found</h2>
-      <p>The page you are looking for does not exist.</p>
+
+      <p>
+        The page you are looking for does not exist.
+      </p>
+
       <Link to="/">Return to Home</Link>
     </section>
   );
@@ -103,81 +165,182 @@ function NotFound() {
 function App() {
   return (
     <BrowserRouter>
+
       <ScrollToTop />
 
-      <TopBarTemp />
-      <Navbar />
+      <Routes>
 
-      <main>
-        <Routes>
+        {/* =================================
+            PUBLIC WEBSITE ROUTES
+        ================================= */}
 
-          {/* HOME */}
-          <Route path="/" element={<Home />} />
+        <Route element={<PublicLayout />}>
 
-          {/* ABOUT */}
-          <Route path="/about" element={<About />} />
+          <Route
+            path="/"
+            element={<Home />}
+          />
 
-          {/* DEDICATED EVENTS PAGE */}
-          <Route path="/events" element={<EventsPage />} />
+          <Route
+            path="/about"
+            element={<About />}
+          />
 
-          {/* GALLERY */}
-          <Route path="/gallery" element={<GalleryPage />} />
+          <Route
+            path="/events"
+            element={<EventsPage />}
+          />
 
-          {/* FOUNDING MEMBERS */}
+          <Route
+            path="/gallery"
+            element={<GalleryPage />}
+          />
+
           <Route
             path="/about/founding-member"
             element={<FoundingMember />}
           />
 
-          {/* CORE COMMITTEE */}
           <Route
             path="/about/core-committee-members"
             element={<CoreCommitteeMembers />}
           />
 
-          {/* ALUMNI DIRECTORY */}
           <Route
             path="/about/alumni-directory"
             element={<AlumniDirectory />}
           />
 
-          {/* ALUMNI ACHIEVEMENTS */}
           <Route
             path="/about/alumni-achievements"
             element={<AlumniAchivment />}
           />
 
-          {/* MEMBERSHIP REGISTRATION */}
           <Route
             path="/membership"
             element={<Membership />}
           />
 
-          {/* MEMBERSHIP STATUS */}
           <Route
             path="/membership/status"
             element={<MembershipStatus />}
           />
 
-          {/* MEMBERSHIP PAYMENT */}
           <Route
             path="/membership/payment"
             element={<Payment />}
           />
 
-          {/* ADMIN PANEL - FRONTEND DEMO */}
+        </Route>
+
+        {/* =================================
+            MEMBER REGISTRATION
+            STANDALONE PUBLIC PAGE
+        ================================= */}
+
+        <Route
+          path="/register"
+          element={<MemberRegister />}
+        />
+
+        {/* =================================
+            ADMIN LOGIN
+        ================================= */}
+
+        <Route
+          path="/admin/login"
+          element={<AdminLogin />}
+        />
+
+        {/* =================================
+            ADMIN DASHBOARD
+        ================================= */}
+
+        <Route
+          path="/admin"
+          element={<AdminLayout />}
+        >
+
           <Route
-            path="/admin/memberships"
+            index
+            element={<Dashboard />}
+          />
+
+          <Route
+            path="members"
+            element={
+              <AdminPlaceholder title="Members" />
+            }
+          />
+
+          <Route
+            path="membership"
+            element={
+              <AdminPlaceholder title="Membership Management" />
+            }
+          />
+
+          <Route
+            path="donations"
+            element={
+              <AdminPlaceholder title="Donations" />
+            }
+          />
+
+          <Route
+            path="events"
+            element={
+              <AdminPlaceholder title="Events" />
+            }
+          />
+
+          <Route
+            path="notices"
+            element={
+              <AdminPlaceholder title="Notices" />
+            }
+          />
+
+          <Route
+            path="admins"
+            element={
+              <AdminPlaceholder title="Admin Access" />
+            }
+          />
+
+          <Route
+            path="reports"
+            element={
+              <AdminPlaceholder title="Reports" />
+            }
+          />
+
+          <Route
+            path="settings"
+            element={
+              <AdminPlaceholder title="Settings" />
+            }
+          />
+
+          {/* OLD MEMBERSHIP ADMIN DEMO */}
+          <Route
+            path="memberships"
             element={<Admin />}
           />
 
-          {/* 404 */}
-          <Route path="*" element={<NotFound />} />
+        </Route>
 
-        </Routes>
-      </main>
+        {/* =================================
+            404 PAGE
+        ================================= */}
 
-      <Footer />
+        <Route
+          path="*"
+          element={<NotFound />}
+        />
+
+      </Routes>
+
     </BrowserRouter>
   );
 }

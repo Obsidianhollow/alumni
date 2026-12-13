@@ -520,3 +520,142 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   EVENTS — RESPONSIVE REFINEMENTS
+========================================= */
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 900px) {
+  .events-section .event-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 24px;
+    padding: 35px 30px;
+  }
+
+  .events-section .event-content {
+    min-width: 0;
+  }
+
+  .events-section .event-title {
+    font-size: clamp(24px, 3.5vw, 30px);
+    overflow-wrap: anywhere;
+  }
+
+  .events-section .event-description {
+    max-width: 100%;
+  }
+
+  .events-section .event-link {
+    min-height: 44px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .events-section {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .events-section .container-custom {
+    width: calc(100% - 32px);
+    max-width: 100%;
+  }
+
+  .events-section .events-heading-content {
+    min-width: 0;
+  }
+
+  .events-section .events-title {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .events-section .events-intro {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .events-section .event-card {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 20px;
+    gap: 17px;
+  }
+
+  .events-section .event-date {
+    flex-wrap: wrap;
+  }
+
+  .events-section .event-content {
+    min-width: 0;
+  }
+
+  .events-section .event-category {
+    line-height: 1.6;
+    flex-wrap: wrap;
+  }
+
+  .events-section .event-title {
+    font-size: clamp(22px, 6vw, 27px);
+    overflow-wrap: anywhere;
+  }
+
+  .events-section .event-description {
+    overflow-wrap: break-word;
+  }
+
+  .events-section .event-link {
+    min-height: 44px;
+    grid-column: auto;
+    justify-self: start;
+  }
+
+  .events-section .events-all-link {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 360px) {
+  .events-section .container-custom {
+    width: calc(100% - 24px);
+  }
+
+  .events-section .event-card {
+    padding: 23px 16px;
+  }
+
+  .events-section .event-category {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  .events-section .event-title {
+    font-size: 22px;
+  }
+
+  .events-section .events-title {
+    font-size: 28px;
+  }
+}
+
+/* TOUCH DEVICES */
+@media (hover: none) {
+  .events-section .event-card:hover {
+    background: transparent;
+  }
+
+  .events-section .event-card:hover::before {
+    height: 0;
+  }
+}
+
+/* KEYBOARD ACCESSIBILITY */
+.events-section a:focus-visible {
+  outline: 2px solid #b31f35;
+  outline-offset: 4px;
+}

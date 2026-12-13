@@ -342,3 +342,144 @@
     transition: none;
   }
 }
+
+/* =========================================
+   ALUMNI CARDS — RESPONSIVE REFINEMENTS
+========================================= */
+
+/* TABLET */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .alumni-cards-section .container-custom {
+    width: calc(100% - 56px);
+  }
+
+  .alumni-cards-header {
+    margin-bottom: 48px;
+  }
+
+  .alumni-cards-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .alumni-cards-intro {
+    max-width: 750px;
+  }
+
+  .alumni-card-content {
+    padding: 22px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .alumni-cards-section {
+    padding: 55px 0;
+  }
+
+  .alumni-cards-section .container-custom {
+    width: calc(100% - 36px);
+  }
+
+  .alumni-cards-header {
+    margin-bottom: 32px;
+  }
+
+  .alumni-cards-title {
+    max-width: 100%;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .alumni-cards-intro {
+    max-width: 540px;
+    line-height: 1.7;
+    padding: 0;
+  }
+
+  .alumni-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .alumni-card {
+    width: 100%;
+  }
+
+  .alumni-card-image-wrapper {
+    aspect-ratio: 16 / 9;
+  }
+
+  .alumni-card-content {
+    padding: 22px;
+  }
+
+  .alumni-card-title {
+    font-size: clamp(20px, 5vw, 23px);
+  }
+
+  .alumni-card-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .alumni-card-link {
+    min-height: 44px;
+    gap: 10px;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+  .alumni-cards-section .container-custom {
+    width: calc(100% - 28px);
+  }
+
+  .alumni-cards-section {
+    padding: 45px 0;
+  }
+
+  .alumni-cards-title {
+    font-size: 26px;
+  }
+
+  .alumni-card-content {
+    padding: 18px;
+  }
+
+  .alumni-card-category {
+    font-size: 10px;
+  }
+
+  .alumni-card-title {
+    font-size: 20px;
+  }
+
+  .alumni-card-description {
+    font-size: 13px;
+  }
+}
+
+/* TOUCH DEVICE REFINEMENTS */
+@media (hover: none) {
+  .alumni-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .alumni-card:hover .alumni-card-image {
+    transform: none;
+  }
+}
+
+/* ACCESSIBILITY */
+.alumni-card-link:focus-visible {
+  outline: 2px solid #b31f35;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alumni-card:hover {
+    transform: none;
+  }
+}

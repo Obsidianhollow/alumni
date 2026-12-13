@@ -1092,3 +1092,126 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   RESPONSIVE NAVBAR REFINEMENTS
+   ADD AT THE END OF Navbar.css
+========================================= */
+
+/* Prevent navbar children from shrinking incorrectly */
+.navbar-inner,
+.navbar-brand,
+.navbar-right {
+  min-width: 0;
+}
+
+.navbar-brand-text {
+  min-width: 0;
+}
+
+.navbar-brand-text .school-name,
+.navbar-brand-text .association-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tablet and mobile menu scrolling */
+@media (max-width: 900px) {
+  .site-navbar {
+    position: sticky;
+    top: 0;
+  }
+
+  .mobile-menu {
+    max-height: calc(100dvh - 75px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-menu-content {
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav-link {
+    min-height: 52px;
+  }
+
+  .mobile-dropdown-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mobile-login-button,
+  .mobile-signup-button {
+    min-height: 46px;
+  }
+
+  .menu-button {
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .navbar-inner {
+    gap: 8px;
+  }
+
+  .navbar-brand-text .school-name {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+
+  .navbar-brand-text .association-name {
+    letter-spacing: 1px;
+    font-size: 7px;
+  }
+
+  .mobile-menu {
+    max-height: calc(100dvh - 68px);
+  }
+
+  .membership-modal {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .membership-field input,
+  .membership-field textarea {
+    font-size: 16px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .navbar-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-brand-text .school-name {
+    font-size: 14px;
+  }
+
+  .navbar-brand-text .association-name {
+    font-size: 6px;
+  }
+
+  .navbar-inner {
+    padding-inline: 12px;
+  }
+}
+
+/* Landscape phones */
+@media (max-width: 900px) and (orientation: landscape) {
+  .mobile-menu {
+    max-height: calc(100dvh - 68px);
+  }
+
+  .membership-modal {
+    max-height: 85dvh;
+  }
+}
