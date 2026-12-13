@@ -280,6 +280,7 @@ function MembershipApplications() {
   const [searchParams, setSearchParams] = useSearchParams();
   const filterId = searchParams.get("filter") || "all";
   const filter = FILTERS.find((item) => item.id === filterId) || FILTERS[0];
+  const applicationFromUrl = searchParams.get("application");
 
   const [applications, setApplications] = useState([]);
   const [pagination, setPagination] = useState(null);
@@ -295,6 +296,10 @@ function MembershipApplications() {
   if (search) params.set("search", search);
   const query = params.toString();
   const loading = loadedQuery !== query;
+
+  useEffect(() => {
+    if (applicationFromUrl) setSelectedId(applicationFromUrl);
+  }, [applicationFromUrl]);
 
   useEffect(() => {
     adminRequest(`${BASE}?${query}`)
@@ -435,7 +440,14 @@ function MembershipApplications() {
       {selectedId && (
         <ApplicationDetail
           applicationId={selectedId}
-          onClose={() => setSelectedId(null)}
+          onClose={() => {
+            setSelectedId(null);
+            if (searchParams.get("application")) {
+              const next = new URLSearchParams(searchParams);
+              next.delete("application");
+              setSearchParams(next);
+            }
+          }}
           onChanged={() => setRefreshKey((value) => value + 1)}
         />
       )}

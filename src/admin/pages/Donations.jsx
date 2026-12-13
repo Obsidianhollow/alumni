@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import { adminRequest, formatCurrency, formatDate } from "../api.js";
 import { confirmDialog, promptDialog } from "../components/AdminDialog.jsx";
@@ -18,6 +19,7 @@ const STATUS_LABELS = {
 };
 
 function Donations() {
+  const [searchParams] = useSearchParams();
   const [tab, setTab] = useState("verification_pending");
   const [stats, setStats] = useState(null);
   const [donations, setDonations] = useState([]);
@@ -30,6 +32,21 @@ function Donations() {
 
   const query = tab ? `?paymentStatus=${tab}` : "";
   const loading = loadedQuery !== `${query}:${reload}`;
+
+  const requestedStatus = searchParams.get("status");
+  const focusId = searchParams.get("id");
+
+  useEffect(() => {
+    if (TABS.some((item) => item.id === requestedStatus)) {
+      setTab(requestedStatus);
+    }
+  }, [requestedStatus]);
+
+  useEffect(() => {
+    if (!focusId) return;
+    const match = donations.find((item) => item._id === focusId);
+    if (match) setSelected(match);
+  }, [focusId, donations]);
 
   useEffect(() => {
     const requestKey = `${query}:${reload}`;

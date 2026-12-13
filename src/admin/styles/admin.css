@@ -404,15 +404,72 @@
   border-color: var(--admin-gold);
 }
 
-.notification-dot {
+.topbar-notifications {
+  position: relative;
+}
+
+.notification-count {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--admin-surface);
-  border-radius: 50%;
-  background: #c77d64;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--admin-red);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.notification-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 50;
+  width: min(320px, 78vw);
+  max-height: 380px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  background: var(--admin-surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.notification-panel button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  color: var(--admin-text);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notification-panel button:hover {
+  background: var(--admin-bg);
+}
+
+.notification-panel strong {
+  font-size: 12px;
+}
+
+.notification-panel span,
+.notification-empty {
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+.notification-empty {
+  padding: 14px 10px;
 }
 
 .topbar-profile-wrapper {

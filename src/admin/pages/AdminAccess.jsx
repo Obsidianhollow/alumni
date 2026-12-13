@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useOutletContext } from "react-router-dom";
+import { useOutletContext, useSearchParams } from "react-router-dom";
 
 import { adminRequest, formatDate, timeAgo } from "../api.js";
 import { confirmDialog, promptDialog } from "../components/AdminDialog.jsx";
@@ -76,7 +76,10 @@ function PermissionEditor({ catalog, role, permissions, onRoleChange, onToggle }
 
 function AdminAccess() {
   const { admin: currentAdmin } = useOutletContext() || {};
-  const isSuperAdmin = currentAdmin?.role === "super_admin";
+  const isSuperAdmin =
+    currentAdmin?.role === "super_admin" ||
+    currentAdmin?.role === "Super Administrator";
+  const [searchParams] = useSearchParams();
 
   const [tab, setTab] = useState("admins");
   const [catalog, setCatalog] = useState(null);
@@ -88,6 +91,12 @@ function AdminAccess() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+
+  const requestedTab = searchParams.get("tab");
+
+  useEffect(() => {
+    if (TABS.some((item) => item.id === requestedTab)) setTab(requestedTab);
+  }, [requestedTab]);
 
   const loadAll = () =>
     Promise.all([

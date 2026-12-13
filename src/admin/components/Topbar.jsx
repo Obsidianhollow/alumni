@@ -1,6 +1,8 @@
 
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import { adminRequest, timeAgo } from "../api.js";
 import {
   Search,
   Bell,
@@ -26,8 +28,25 @@ function Topbar({
   onLogout,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [profileOpen, setProfileOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [notifications, setNotifications] = useState([]);
   const [searchValue, setSearchValue] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    adminRequest("/api/admin/notifications")
+      .then((data) => {
+        if (!cancelled) setNotifications(data.items || []);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [location.pathname, notificationsOpen]);
 
   return (
     <header className="admin-topbar">
@@ -82,21 +101,67 @@ function Topbar({
           )}
         </button>
 
-        <button
-          type="button"
-          className="topbar-icon-button notification-button"
-          aria-label="Notifications"
-          title="Notifications"
-        >
-          <Bell size={19} />
-          <span className="notification-dot" />
-        </button>
+        <div className="topbar-notifications">
+          <button
+            type="button"
+            className="topbar-icon-button notification-button"
+            aria-label={
+              notifications.length
+                ? `${notifications.length} notifications`
+                : "Notifications"
+            }
+            aria-expanded={notificationsOpen}
+            title="Notifications"
+            onClick={() => {
+              setProfileOpen(false);
+              setNotificationsOpen((open) => !open);
+            }}
+          >
+            <Bell size={19} />
+            {notifications.length > 0 && (
+              <span className="notification-count">
+                {notifications.length > 9 ? "9+" : notifications.length}
+              </span>
+            )}
+          </button>
+
+          {notificationsOpen && (
+            <div className="notification-panel">
+              <div className="dropdown-profile-heading">
+                <Bell size={17} />
+                <span>Notifications</span>
+              </div>
+
+              {notifications.length === 0 ? (
+                <p className="notification-empty">Nothing needs attention.</p>
+              ) : (
+                notifications.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setNotificationsOpen(false);
+                      navigate(item.href);
+                    }}
+                  >
+                    <strong>{item.title}</strong>
+                    <span>{item.detail}</span>
+                    <span>{timeAgo(item.createdAt)}</span>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+        </div>
 
         <div className="topbar-profile-wrapper">
           <button
             type="button"
             className="topbar-profile"
-            onClick={() => setProfileOpen(!profileOpen)}
+            onClick={() => {
+              setNotificationsOpen(false);
+              setProfileOpen(!profileOpen);
+            }}
             aria-expanded={profileOpen}
           >
             <div className="profile-avatar">
