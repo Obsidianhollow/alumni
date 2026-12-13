@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   AlertCircle,
@@ -6,15 +6,31 @@ import {
   Clock,
   Copy,
   Loader2,
+  ScanText,
   Smartphone,
   Upload,
 } from "lucide-react";
 import "./membership.css";
+import { extractUtr } from "./extractUtr.js";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 const UTR_PATTERN = /^\d{12}$/;
+
+// OCR runs in the browser; tesseract.js (and its ~4 MB of engine/language
+// data from jsDelivr) loads only when a member actually picks a screenshot.
+const readUtrFromImage = async (file) => {
+  const { createWorker } = await import("tesseract.js");
+  const worker = await createWorker("eng");
+
+  try {
+    const { data } = await worker.recognize(file);
+    return extractUtr(data.text);
+  } finally {
+    await worker.terminate();
+  }
+};
 const MAX_PROOF_BYTES = 5 * 1024 * 1024;
 
 const formatINR = (amount) =>
@@ -55,6 +71,10 @@ const fetchPaymentState = async () => {
       return { view: "submitted", info };
     }
 
+    if (info.paymentStatus === "verified") {
+      return { view: "paid", info };
+    }
+
     if (!info.manualPaymentEnabled) {
       return {
         view: "blocked",
@@ -84,7 +104,7 @@ const fetchPaymentState = async () => {
 };
 
 function Payment() {
-  // view: loading | blocked | pay | submitted | active
+  // view: loading | blocked | pay | submitted | paid | active
   const [page, setPage] = useState({ view: "loading" });
   const { view, info, qr, blockMessage, needsLogin } = page;
 
@@ -93,6 +113,12 @@ function Payment() {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [copied, setCopied] = useState(false);
+
+  // idle | reading | found | not_found
+  const [ocrStatus, setOcrStatus] = useState("idle");
+  // Only overwrite the UTR field if the value came from OCR, never if typed.
+  const utrFromOcr = useRef(false);
+  const ocrRun = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -112,9 +138,10 @@ function Payment() {
   };
 
   const copyUpiId = async () => {
-    if (!qr?.upiId) return;
+    const value = qr?.payTo?.copyValue || qr?.upiId;
+    if (!value) return;
     try {
-      await navigator.clipboard.writeText(qr.upiId);
+      await navigator.clipboard.writeText(value);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -122,7 +149,7 @@ function Payment() {
     }
   };
 
-  const handleProofChange = (event) => {
+  const handleProofChange = async (event) => {
     const file = event.target.files?.[0] || null;
     setFormError("");
 
@@ -134,6 +161,38 @@ function Payment() {
     }
 
     setProof(file);
+
+    // OCR works on images only; skip PDFs.
+    if (!file || !file.type.startsWith("image/")) {
+      setOcrStatus("idle");
+      return;
+    }
+
+    const runId = ++ocrRun.current;
+    setOcrStatus("reading");
+
+    try {
+      const result = await readUtrFromImage(file);
+
+      // A newer file was picked while this one was being read.
+      if (runId !== ocrRun.current) return;
+
+      if (!result) {
+        setOcrStatus("not_found");
+        return;
+      }
+
+      setUtr((current) => {
+        if (current && !utrFromOcr.current) return current;
+        utrFromOcr.current = true;
+        return result.utr;
+      });
+      setOcrStatus("found");
+    } catch (error) {
+      if (runId !== ocrRun.current) return;
+      console.error("UTR OCR error:", error);
+      setOcrStatus("not_found");
+    }
   };
 
   const handleSubmit = async (event) => {
@@ -175,6 +234,8 @@ function Payment() {
 
       setUtr("");
       setProof(null);
+      setOcrStatus("idle");
+      utrFromOcr.current = false;
       await reload();
     } catch (error) {
       console.error("Payment submit error:", error);
@@ -218,7 +279,7 @@ function Payment() {
           <strong>{formatINR(amount)}</strong>
           <small>One-time, lifetime membership</small>
           <div className="fee-card-line"></div>
-          <p>Pay only after your application has been approved.</p>
+          <p>Your application is reviewed once payment is verified.</p>
         </div>
       </section>
 
@@ -279,9 +340,28 @@ function Payment() {
               <p>
                 We have received your payment details for application{" "}
                 <strong>{info?.applicationReference}</strong>. The association
-                will match the transaction ID with the bank statement and
-                activate your membership.
+                will match the transaction ID with the bank statement, then
+                review your application.
               </p>
+              <Link to="/membership/status" className="membership-primary-button">
+                Check Application Status
+              </Link>
+            </div>
+          )}
+
+          {view === "paid" && (
+            <div className="upi-state">
+              <CheckCircle2 size={34} className="upi-state-icon-ok" />
+              <h3>Payment Verified</h3>
+              <p>
+                Your payment for application{" "}
+                <strong>{info?.applicationReference}</strong> is verified. Your
+                application is now awaiting admin approval, after which your
+                lifetime membership becomes active.
+              </p>
+              <Link to="/membership/status" className="membership-primary-button">
+                Check Application Status
+              </Link>
             </div>
           )}
 
@@ -323,8 +403,8 @@ function Payment() {
                   <ol className="upi-steps">
                     <li>Scan the QR with GPay, PhonePe, Paytm or BHIM.</li>
                     <li>Check the amount and pay. Do not edit the note.</li>
-                    <li>Copy the 12-digit UTR / transaction ID from the app.</li>
-                    <li>Submit it below with the payment screenshot.</li>
+                    <li>Take a screenshot of the success screen.</li>
+                    <li>Upload it below; the transaction ID fills in automatically.</li>
                   </ol>
 
                   <a className="upi-open-app" href={qr.upiIntent}>
@@ -339,7 +419,7 @@ function Payment() {
                     onClick={copyUpiId}
                   >
                     <Copy size={14} />
-                    {copied ? "Copied" : qr.upiId}
+                    {copied ? "Copied" : qr.payTo?.label || qr.upiId}
                   </button>
                 </div>
               </div>
@@ -352,6 +432,37 @@ function Payment() {
 
               <form onSubmit={handleSubmit} noValidate>
                 <div className="membership-field">
+                  <label htmlFor="upiProof">Payment Screenshot</label>
+                  <label htmlFor="upiProof" className="upi-file-picker">
+                    <Upload size={16} />
+                    {proof ? proof.name : "Choose JPG, PNG, WEBP or PDF (max 5 MB)"}
+                  </label>
+                  <input
+                    id="upiProof"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    onChange={handleProofChange}
+                    className="upi-file-input"
+                  />
+                </div>
+
+                {ocrStatus !== "idle" && (
+                  <p className={`upi-ocr-status upi-ocr-${ocrStatus}`} aria-live="polite">
+                    {ocrStatus === "reading" ? (
+                      <Loader2 size={14} className="upi-spin" />
+                    ) : (
+                      <ScanText size={14} />
+                    )}
+                    {ocrStatus === "reading" &&
+                      "Reading the transaction ID from your screenshot..."}
+                    {ocrStatus === "found" &&
+                      "Transaction ID filled in from your screenshot. Check it matches your UPI app."}
+                    {ocrStatus === "not_found" &&
+                      "Could not read the transaction ID. Please type it below."}
+                  </p>
+                )}
+
+                <div className="membership-field upi-utr-field">
                   <label htmlFor="upiUtr">
                     UPI Transaction ID (UTR)
                   </label>
@@ -364,25 +475,11 @@ function Payment() {
                     placeholder="12-digit number, e.g. 325411223344"
                     value={utr}
                     onChange={(e) => {
+                      utrFromOcr.current = false;
                       setUtr(e.target.value.replace(/\D/g, ""));
                       setFormError("");
                     }}
                     required
-                  />
-                </div>
-
-                <div className="membership-field upi-file-field">
-                  <label htmlFor="upiProof">Payment Screenshot</label>
-                  <label htmlFor="upiProof" className="upi-file-picker">
-                    <Upload size={16} />
-                    {proof ? proof.name : "Choose JPG, PNG, WEBP or PDF (max 5 MB)"}
-                  </label>
-                  <input
-                    id="upiProof"
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,application/pdf"
-                    onChange={handleProofChange}
-                    className="upi-file-input"
                   />
                 </div>
 

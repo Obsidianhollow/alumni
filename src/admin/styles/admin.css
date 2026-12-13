@@ -1296,6 +1296,12 @@
   border: 1px solid var(--admin-red);
 }
 
+.admin-alert-success {
+  color: var(--admin-green);
+  background: var(--admin-surface-soft);
+  border: 1px solid var(--admin-green);
+}
+
 .admin-empty {
   padding: 24px;
   color: var(--admin-muted);
@@ -1327,7 +1333,8 @@
 }
 
 .badge-rejected,
-.badge-failed {
+.badge-failed,
+.badge-suspended {
   color: var(--admin-red);
 }
 
@@ -1594,6 +1601,14 @@
   font-size: 12px;
 }
 
+.admin-next-step {
+  padding: 11px 13px;
+  border-radius: 8px;
+  color: var(--admin-text);
+  background: var(--admin-surface-soft);
+  font-size: 12px;
+}
+
 .admin-drawer-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1626,4 +1641,250 @@
   border-color: var(--admin-red);
   color: var(--admin-red);
   background: transparent;
+}
+
+/* =========================================
+   SETTINGS
+========================================= */
+
+.admin-settings-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 520px;
+  padding: 22px;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: var(--admin-surface);
+}
+
+.admin-settings-card h3 {
+  color: var(--admin-text);
+  font-size: 16px;
+}
+
+.admin-settings-card p,
+.admin-settings-meta {
+  margin-top: 4px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.admin-settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  color: var(--admin-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-settings-field input,
+.admin-settings-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--admin-text);
+  background: var(--admin-bg);
+  font-size: 14px;
+}
+
+.admin-settings-card .admin-button {
+  flex: none;
+}
+
+.admin-settings-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--admin-text);
+  background: var(--admin-bg);
+  font-size: 14px;
+}
+
+/* =========================================
+   ROW ACTIONS, ADMIN ACCESS
+========================================= */
+
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-link-button {
+  padding: 0;
+  border: none;
+  color: var(--admin-green);
+  background: none;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-link-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-link-danger {
+  color: var(--admin-red);
+}
+
+.admin-invite-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--admin-gold);
+  border-radius: 10px;
+  color: var(--admin-text);
+  background: var(--admin-gold-soft);
+  font-size: 12px;
+}
+
+.admin-invite-link code {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.admin-invite-link .admin-row-actions {
+  align-items: center;
+}
+
+.admin-permission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.admin-permission-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--admin-text);
+  font-size: 12px;
+}
+
+.admin-permission-group strong {
+  text-transform: capitalize;
+}
+
+.admin-permission-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--admin-muted);
+}
+
+.admin-wide-card {
+  max-width: none;
+}
+
+.admin-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+/* =========================================
+   RECEIVING ACCOUNT (UPI QR)
+========================================= */
+
+.pay-account-card { margin-top: 18px; max-width: 620px; }
+
+.pay-account-current {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px;
+  border-left: 3px solid var(--admin-gold);
+  border-radius: 8px;
+  background: var(--admin-surface-soft);
+}
+
+.pay-account-current > span {
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.pay-account-current strong { color: var(--admin-text); font-size: 14px; }
+.pay-account-current small { color: var(--admin-muted); font-size: 12px; }
+.pay-account-missing { color: var(--admin-red) !important; }
+
+.pay-account-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pay-account-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.pay-account-warning {
+  color: var(--admin-orange);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pay-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pay-account-actions .admin-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+}
+
+.pay-account-preview {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px;
+  border: 1px dashed var(--admin-border);
+  border-radius: 10px;
+}
+
+.pay-account-preview img {
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #fff;
+  image-rendering: pixelated;
+}
+
+.pay-account-preview strong { color: var(--admin-text); font-size: 13px; }
+
+.pay-account-preview p {
+  margin: 6px 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pay-account-preview small { color: var(--admin-muted); font-size: 11px; }
+
+@media (max-width: 600px) {
+  .pay-account-row { grid-template-columns: 1fr; }
+  .pay-account-preview { flex-direction: column; align-items: center; text-align: center; }
 }

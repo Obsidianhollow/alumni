@@ -88,11 +88,11 @@ function Dashboard() {
 
   const pendingTasks = [
     {
-      title: "Membership applications",
-      count: stats.applications.pending,
-      description: "Applications waiting for approval",
+      title: "Ready for approval",
+      count: stats.readyForApproval,
+      description: "Paid applications waiting for approval",
       icon: Users,
-      filter: "pending",
+      filter: "ready",
     },
     {
       title: "Payment verification",

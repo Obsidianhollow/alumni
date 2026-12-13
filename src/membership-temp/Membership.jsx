@@ -53,6 +53,17 @@ function Membership() {
   const [application, setApplication] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [fee, setFee] = useState(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/membership/fee`)
+      .then((response) => response.json())
+      .then((result) => setFee(result.data?.amount ?? null))
+      .catch(() => setFee(null));
+  }, []);
+
+  const feeLabel =
+    fee === null ? "—" : `₹${Number(fee).toLocaleString("en-IN")}`;
 
   // =========================================
   // LOAD LOGGED-IN MEMBER AND EXISTING APPLICATION
@@ -198,6 +209,11 @@ function Membership() {
   // =========================================
 
   if (application) {
+    const paymentStatus = application.payment?.paymentStatus || "not_started";
+    const needsPayment =
+      application.applicationStatus === "pending" &&
+      ["not_started", "pending", "rejected", "failed"].includes(paymentStatus);
+
     return (
       <section className="membership-page">
         <div className="membership-success-card">
@@ -223,17 +239,24 @@ function Membership() {
             <strong>{application.applicationReference}</strong>
 
             <small>
-              Status: {application.applicationStatus}. Payment will
-              be available after administrator approval.
+              {needsPayment
+                ? "Next step: pay the membership fee."
+                : "Track your payment and approval on the status page."}
             </small>
           </div>
 
           <Link
-            to="/membership/status"
+            to={needsPayment ? "/membership/payment" : "/membership/status"}
             className="membership-primary-button"
           >
-            Check Application Status
+            {needsPayment ? "Proceed to Payment" : "Check Application Status"}
           </Link>
+
+          {needsPayment && (
+            <Link to="/membership/status" className="membership-back-link">
+              Check Application Status
+            </Link>
+          )}
 
           <Link
             to="/"
@@ -297,13 +320,13 @@ function Membership() {
 
           <span>REGISTRATION FEE</span>
 
-          <strong>₹1,000</strong>
+          <strong>{feeLabel}</strong>
 
           <small>For all applicants</small>
 
           <div className="fee-card-line" />
 
-          <p>Pay only after admin approval</p>
+          <p>Pay right after submitting the form</p>
 
         </div>
 
@@ -817,10 +840,10 @@ function Membership() {
 
               <div>
                 <span>Membership Registration Fee</span>
-                <small>Rupees One Thousand Only</small>
+                <small>One-time lifetime membership fee</small>
               </div>
 
-              <strong>₹1,000/-</strong>
+              <strong>{feeLabel}/-</strong>
 
             </div>
 
@@ -831,10 +854,10 @@ function Membership() {
               </span>
 
               <p>
-                Payment is not required at this stage. Your
-                application will first be reviewed by the
-                Alumni Association. Payment instructions will
-                be made available only after approval.
+                After submitting this form you will be taken to
+                the payment page. Once your payment is verified,
+                the Alumni Association reviews your application
+                and activates your membership.
               </p>
 
             </div>
@@ -988,7 +1011,7 @@ function Membership() {
             </button>
 
             <small>
-              No payment is collected during registration.
+              You will be taken to the payment step next.
             </small>
 
           </div>

@@ -2,11 +2,13 @@ const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 export async function adminRequest(path, { method = "GET", body } = {}) {
+  const isForm = body instanceof FormData;
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     credentials: "include",
-    headers: body ? { "Content-Type": "application/json" } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
+    headers: body && !isForm ? { "Content-Type": "application/json" } : undefined,
+    body: body && !isForm ? JSON.stringify(body) : body,
   });
 
   const result = await response.json().catch(() => ({}));

@@ -13,8 +13,9 @@ const PAGE_SIZE = 10;
 
 const FILTERS = [
   { id: "all", label: "All", query: {} },
-  { id: "pending", label: "Pending review", query: { status: "pending" } },
-  { id: "payment", label: "Payment to verify", query: { paymentStatus: "verification_pending" } },
+  { id: "ready", label: "Ready for approval", query: { status: "pending", paymentStatus: "verified" } },
+  { id: "payment", label: "Payment to verify", query: { status: "pending", paymentStatus: "verification_pending" } },
+  { id: "unpaid", label: "Awaiting payment", query: { status: "pending", paymentStatus: "not_started" } },
   { id: "approved", label: "Approved", query: { status: "approved" } },
   { id: "rejected", label: "Rejected", query: { status: "rejected" } },
 ];
@@ -62,12 +63,20 @@ function ApplicationDetail({ applicationId, onClose, onChanged }) {
   };
 
   const approve = () => {
-    const remarks = window.prompt("Remarks for the applicant (optional):", "");
+    const remarks = window.prompt(
+      "Approving activates the lifetime membership. Remarks (optional):",
+      ""
+    );
     if (remarks !== null) runAction("approve", { remarks });
   };
 
   const reject = () => {
-    const remarks = window.prompt("Reason for rejecting this application:");
+    const paid = application.payment.paymentStatus === "verified";
+    const remarks = window.prompt(
+      paid
+        ? "This applicant has already paid and will need a refund. Reason for rejecting:"
+        : "Reason for rejecting this application:"
+    );
     if (remarks?.trim()) runAction("reject", { remarks });
   };
 
@@ -84,6 +93,14 @@ function ApplicationDetail({ applicationId, onClose, onChanged }) {
 
   const payment = application?.payment;
   const proofUrl = payment?.paymentProof?.url;
+  const isPending = application?.applicationStatus === "pending";
+  const nextStep = !isPending
+    ? ""
+    : payment.paymentStatus === "verified"
+      ? "Payment verified. Approve to activate the membership."
+      : payment.paymentStatus === "verification_pending"
+        ? "Check the transaction ID and screenshot, then verify the payment."
+        : "Waiting for the applicant to pay. Approval unlocks after payment is verified.";
 
   return (
     <div className="admin-drawer-overlay" onMouseDown={(event) => {
@@ -190,19 +207,18 @@ function ApplicationDetail({ applicationId, onClose, onChanged }) {
               )}
             </section>
 
-            <div className="admin-drawer-actions">
-              {application.applicationStatus === "pending" && (
-                <>
-                  <button type="button" className="admin-button admin-button-primary" disabled={busy} onClick={approve}>
-                    Approve application
-                  </button>
-                  <button type="button" className="admin-button admin-button-danger" disabled={busy} onClick={reject}>
-                    Reject application
-                  </button>
-                </>
+            {application.applicationStatus === "rejected" &&
+              payment.paymentStatus === "verified" && (
+                <div className="admin-alert admin-alert-error">
+                  This application was rejected after payment. Refund{" "}
+                  {formatCurrency(payment.amount, payment.currency)} to the applicant.
+                </div>
               )}
 
-              {payment.paymentStatus === "verification_pending" && (
+            {nextStep && <div className="admin-next-step">{nextStep}</div>}
+
+            <div className="admin-drawer-actions">
+              {isPending && payment.paymentStatus === "verification_pending" && (
                 <>
                   <button type="button" className="admin-button admin-button-primary" disabled={busy} onClick={verifyPayment}>
                     Verify payment
@@ -211,6 +227,28 @@ function ApplicationDetail({ applicationId, onClose, onChanged }) {
                     Reject payment
                   </button>
                 </>
+              )}
+
+              {isPending && (
+                <button
+                  type="button"
+                  className="admin-button admin-button-primary"
+                  disabled={busy || payment.paymentStatus !== "verified"}
+                  title={
+                    payment.paymentStatus === "verified"
+                      ? undefined
+                      : "Available after the payment is verified"
+                  }
+                  onClick={approve}
+                >
+                  Approve &amp; activate membership
+                </button>
+              )}
+
+              {isPending && (
+                <button type="button" className="admin-button admin-button-danger" disabled={busy} onClick={reject}>
+                  Reject application
+                </button>
               )}
             </div>
           </>

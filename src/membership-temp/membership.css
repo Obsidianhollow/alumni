@@ -1014,6 +1014,44 @@
   line-height: 1.8;
 }
 
+.status-step-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #807575;
+}
+
+.status-step-done > span {
+  background: #3f7d5c;
+}
+
+.status-step-done .status-step-label {
+  color: #3f7d5c;
+}
+
+.status-step-current {
+  border-color: #fe7f2d;
+}
+
+.status-step-current .status-step-label {
+  color: #c4621c;
+}
+
+.status-step-failed {
+  border-color: #b31f35;
+}
+
+.status-step-failed .status-step-label {
+  color: #b31f35;
+}
+
+.status-step-todo {
+  opacity: 0.6;
+}
+
 /* BOTTOM LINK */
 
 .membership-status-footer {
@@ -2180,3 +2218,18 @@
 
   .membership-payment-main-card { padding: 24px; }
 }
+
+.upi-utr-field { margin-top: 18px; }
+
+.upi-ocr-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.upi-ocr-reading { color: #625b5b; }
+.upi-ocr-found { color: #2f7d4f; }
+.upi-ocr-not_found { color: #a45a20; }

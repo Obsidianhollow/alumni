@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -219,6 +219,10 @@ function AdminLogin() {
             </button>
 
           </form>
+
+          <div className="admin-login-links">
+            <Link to="/admin/request-access">Need admin access? Request it</Link>
+          </div>
 
           <div className="admin-login-security">
             <ShieldCheck size={17} />

@@ -44,6 +44,7 @@ import FoundingMember from "./pages/FoundingMember.jsx";
 // MEMBERSHIP COMPONENTS
 // =========================================
 
+import Donate from "./pages/Donate.jsx";
 import Membership from "./membership-temp/Membership.jsx";
 import MembershipStatus from "./membership-temp/MembershipStatus.jsx";
 import Payment from "./membership-temp/Payment.jsx";
@@ -57,6 +58,15 @@ import Dashboard from "./admin/pages/Dashboard.jsx";
 import AdminLogin from "./admin/pages/AdminLogin.jsx";
 import Members from "./admin/pages/Members.jsx";
 import MembershipApplications from "./admin/pages/MembershipApplications.jsx";
+import Settings from "./admin/pages/Settings.jsx";
+import Notices from "./admin/pages/Notices.jsx";
+import AdminEvents from "./admin/pages/AdminEvents.jsx";
+import Donations from "./admin/pages/Donations.jsx";
+import AdminAccess from "./admin/pages/AdminAccess.jsx";
+import {
+  RequestAdminAccess,
+  AcceptAdminInvitation,
+} from "./admin/pages/AdminAccessPublic.jsx";
 
 // =========================================
 // MEMBER COMPONENTS
@@ -218,6 +228,11 @@ function App() {
           />
 
           <Route
+            path="/donate"
+            element={<Donate />}
+          />
+
+          <Route
             path="/membership"
             element={<Membership />}
           />
@@ -253,6 +268,16 @@ function App() {
           element={<AdminLogin />}
         />
 
+        <Route
+          path="/admin/request-access"
+          element={<RequestAdminAccess />}
+        />
+
+        <Route
+          path="/admin/accept-invitation"
+          element={<AcceptAdminInvitation />}
+        />
+
         {/* =================================
             ADMIN DASHBOARD
         ================================= */}
@@ -279,30 +304,22 @@ function App() {
 
           <Route
             path="donations"
-            element={
-              <AdminPlaceholder title="Donations" />
-            }
+            element={<Donations />}
           />
 
           <Route
             path="events"
-            element={
-              <AdminPlaceholder title="Events" />
-            }
+            element={<AdminEvents />}
           />
 
           <Route
             path="notices"
-            element={
-              <AdminPlaceholder title="Notices" />
-            }
+            element={<Notices />}
           />
 
           <Route
             path="admins"
-            element={
-              <AdminPlaceholder title="Admin Access" />
-            }
+            element={<AdminAccess />}
           />
 
           <Route
@@ -314,9 +331,7 @@ function App() {
 
           <Route
             path="settings"
-            element={
-              <AdminPlaceholder title="Settings" />
-            }
+            element={<Settings />}
           />
         </Route>
 
