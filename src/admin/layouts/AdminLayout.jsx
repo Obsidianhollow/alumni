@@ -4,6 +4,7 @@ import "../styles/admin.css";
 import { useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
+import { AdminDialog, alertDialog } from "../components/AdminDialog.jsx";
 import Sidebar from "../components/Sidebar.jsx";
 import Topbar from "../components/Topbar.jsx";
 
@@ -132,11 +133,15 @@ function AdminLayout() {
         navigate("/admin/login", { replace: true });
       } else {
         console.error("Logout failed:", response.status);
-        alert("Unable to log out. Please try again.");
+        await alertDialog("Unable to log out. Please try again.", {
+          title: "Could not log out",
+        });
       }
     } catch (error) {
       console.error("Unable to contact the server:", error);
-      alert("Server connection failed. Please try again.");
+      await alertDialog("Server connection failed. Please try again.", {
+        title: "Could not log out",
+      });
     }
   };
 
@@ -233,6 +238,8 @@ function AdminLayout() {
         </main>
 
       </div>
+
+      <AdminDialog />
     </div>
   );
 }

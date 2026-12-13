@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 
 import { adminRequest, formatDate, timeAgo } from "../api.js";
+import { confirmDialog, promptDialog } from "../components/AdminDialog.jsx";
 
 const ROLE_LABELS = {
   super_admin: "Super admin",
@@ -207,14 +208,15 @@ function AdminAccess() {
     }
   };
 
-  const toggleSuspended = (target) => {
+  const toggleSuspended = async (target) => {
     const suspending = target.accountStatus !== "suspended";
 
-    if (
-      suspending &&
-      !window.confirm(`Suspend ${target.fullName}? They will be signed out immediately.`)
-    ) {
-      return;
+    if (suspending) {
+      const confirmed = await confirmDialog(
+        `${target.fullName} will be signed out immediately.`,
+        { title: "Suspend admin", confirmLabel: "Suspend", danger: true }
+      );
+      if (!confirmed) return;
     }
 
     run(
@@ -227,8 +229,16 @@ function AdminAccess() {
     );
   };
 
-  const rejectRequest = (request) => {
-    const reason = window.prompt(`Reason for rejecting ${request.fullName} (optional):`);
+  const rejectRequest = async (request) => {
+    const reason = await promptDialog(
+      `Rejecting ${request.fullName}. A reason is optional.`,
+      {
+        title: "Reject access request",
+        confirmLabel: "Reject request",
+        danger: true,
+        label: "Reason",
+      }
+    );
 
     if (reason === null) return;
 
@@ -242,8 +252,12 @@ function AdminAccess() {
     );
   };
 
-  const revokeInvitation = (invitation) => {
-    if (!window.confirm(`Revoke the invitation for ${invitation.email}?`)) return;
+  const revokeInvitation = async (invitation) => {
+    const confirmed = await confirmDialog(
+      `The invitation for ${invitation.email} will stop working.`,
+      { title: "Revoke invitation", confirmLabel: "Revoke", danger: true }
+    );
+    if (!confirmed) return;
 
     run(
       () =>

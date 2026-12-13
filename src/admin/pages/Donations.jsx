@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { adminRequest, formatCurrency, formatDate } from "../api.js";
+import { confirmDialog, promptDialog } from "../components/AdminDialog.jsx";
 
 const TABS = [
   { id: "verification_pending", label: "To verify" },
@@ -50,14 +51,20 @@ function Donations() {
     let reason = "";
 
     if (decision === "reject") {
-      reason = window.prompt("Reason for rejecting this payment:");
-      if (!reason || !reason.trim()) return;
-    } else if (
-      !window.confirm(
-        `Verify ${formatCurrency(selected.amount)} from ${selected.donorName}? Check the transaction ID against your bank statement first.`
-      )
-    ) {
-      return;
+      reason = await promptDialog("The donor will see this reason.", {
+        title: "Reject donation",
+        confirmLabel: "Reject donation",
+        danger: true,
+        required: true,
+        label: "Reason",
+      });
+      if (!reason) return;
+    } else {
+      const confirmed = await confirmDialog(
+        `Verify ${formatCurrency(selected.amount)} from ${selected.donorName}? Check the transaction ID against your bank statement first.`,
+        { title: "Verify donation", confirmLabel: "Verify payment" }
+      );
+      if (!confirmed) return;
     }
 
     try {

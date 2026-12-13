@@ -1651,6 +1651,63 @@
   background: transparent;
 }
 
+.admin-button-ghost {
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+  background: transparent;
+}
+
+.admin-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 33, 42, 0.45);
+}
+
+.admin-dialog {
+  width: min(440px, 100%);
+  padding: 22px;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: var(--admin-surface);
+  box-shadow: 0 18px 50px rgba(20, 33, 42, 0.18);
+}
+
+.admin-dialog h3 {
+  margin-top: 8px;
+  color: var(--admin-text);
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.admin-dialog p {
+  margin-top: 8px;
+  color: var(--admin-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-dialog .admin-settings-field {
+  margin-top: 16px;
+}
+
+.admin-dialog .admin-alert {
+  margin-top: 12px;
+}
+
+.admin-dialog-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.admin-dialog-actions .admin-button {
+  min-width: 0;
+}
+
 /* =========================================
    SETTINGS
 ========================================= */
@@ -1832,25 +1889,6 @@
 .pay-account-current small { color: var(--admin-muted); font-size: 12px; }
 .pay-account-missing { color: var(--admin-red) !important; }
 
-.pay-account-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pay-account-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  width: 100%;
-}
-
-.pay-account-warning {
-  color: var(--admin-orange);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
 .pay-account-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1893,6 +1931,5 @@
 .pay-account-preview small { color: var(--admin-muted); font-size: 11px; }
 
 @media (max-width: 600px) {
-  .pay-account-row { grid-template-columns: 1fr; }
   .pay-account-preview { flex-direction: column; align-items: center; text-align: center; }
 }

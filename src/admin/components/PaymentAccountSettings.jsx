@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Landmark, QrCode, Smartphone } from "lucide-react";
+import { QrCode } from "lucide-react";
 
 import { adminRequest, formatDate } from "../api.js";
+import { confirmDialog } from "./AdminDialog.jsx";
 
 const ENDPOINT = "/api/membership/admin/settings/payment-account";
 
@@ -9,20 +10,13 @@ const EMPTY_FORM = {
   method: "upi",
   payeeName: "",
   upiId: "",
-  accountNumber: "",
-  confirmAccountNumber: "",
-  ifsc: "",
-  bankName: "",
 };
 
+// Only UPI IDs are supported: bank-account QRs were declined by UPI apps.
 const formFromAccount = (account) =>
-  account
-    ? {
-        ...EMPTY_FORM,
-        ...account,
-        confirmAccountNumber: account.accountNumber || "",
-      }
-    : EMPTY_FORM;
+  account?.method === "upi"
+    ? { method: "upi", payeeName: account.payeeName || "", upiId: account.upiId || "" }
+    : { ...EMPTY_FORM, payeeName: account?.payeeName || "" };
 
 function PaymentAccountSettings() {
   const [data, setData] = useState(null);
@@ -48,12 +42,6 @@ function PaymentAccountSettings() {
     setError("");
   };
 
-  const setMethod = (method) => {
-    setForm((current) => ({ ...current, method }));
-    setPreview(null);
-    setError("");
-  };
-
   const handlePreview = async () => {
     setError("");
     try {
@@ -71,18 +59,14 @@ function PaymentAccountSettings() {
     setError("");
     setMessage("");
 
-    const destination =
-      form.method === "upi"
-        ? `UPI ID ${form.upiId}`
-        : `account ${form.accountNumber} (IFSC ${form.ifsc.toUpperCase()})`;
+    const destination = `UPI ID ${form.upiId}`;
 
-    if (
-      !window.confirm(
-        `All new membership and donation QR codes will pay into ${destination}, in the name "${form.payeeName}".\n\nHave you scanned the test QR and checked the name?`
-      )
-    ) {
-      return;
-    }
+    const confirmed = await confirmDialog(
+      `All new membership and donation QR codes will pay into ${destination}, in the name "${form.payeeName}". Scan the test QR and check the name before saving.`,
+      { title: "Save receiving account", confirmLabel: "Save account" }
+    );
+
+    if (!confirmed) return;
 
     try {
       setBusy("save");
@@ -104,7 +88,6 @@ function PaymentAccountSettings() {
 
   const effective = data?.effective;
   const canEdit = Boolean(data?.canEdit);
-  const isBank = form.method === "bank";
 
   return (
     <form className="admin-settings-card pay-account-card" onSubmit={handleSave}>
@@ -135,6 +118,13 @@ function PaymentAccountSettings() {
         )}
       </div>
 
+      {data?.unsupportedStored && (
+        <div className="admin-alert admin-alert-error">
+          A bank account was saved earlier, but bank-account QR codes are
+          declined by UPI apps, so it is not being used. Save a UPI ID below.
+        </div>
+      )}
+
       {error && <div className="admin-alert admin-alert-error">{error}</div>}
       {message && <div className="admin-alert admin-alert-success">{message}</div>}
 
@@ -144,27 +134,6 @@ function PaymentAccountSettings() {
         </small>
       ) : (
         <>
-          <div className="admin-tabs pay-account-tabs" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isBank}
-              className={!isBank ? "active" : ""}
-              onClick={() => setMethod("upi")}
-            >
-              <Smartphone size={14} /> UPI ID
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isBank}
-              className={isBank ? "active" : ""}
-              onClick={() => setMethod("bank")}
-            >
-              <Landmark size={14} /> Bank account
-            </button>
-          </div>
-
           <label className="admin-settings-field">
             <span>Account holder name</span>
             <input
@@ -177,76 +146,22 @@ function PaymentAccountSettings() {
             />
           </label>
 
-          {!isBank ? (
-            <label className="admin-settings-field">
-              <span>UPI ID</span>
-              <input
-                type="text"
-                required
-                autoComplete="off"
-                placeholder="association@sbi"
-                value={form.upiId}
-                onChange={update("upiId")}
-              />
-            </label>
-          ) : (
-            <>
-              <label className="admin-settings-field">
-                <span>Account number</span>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  required
-                  autoComplete="off"
-                  maxLength={18}
-                  value={form.accountNumber}
-                  onChange={update("accountNumber")}
-                />
-              </label>
-              <label className="admin-settings-field">
-                <span>Confirm account number</span>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  required
-                  autoComplete="off"
-                  maxLength={18}
-                  onPaste={(event) => event.preventDefault()}
-                  value={form.confirmAccountNumber}
-                  onChange={update("confirmAccountNumber")}
-                />
-              </label>
-              <div className="pay-account-row">
-                <label className="admin-settings-field">
-                  <span>IFSC</span>
-                  <input
-                    type="text"
-                    required
-                    autoComplete="off"
-                    maxLength={11}
-                    placeholder="SBIN0001234"
-                    value={form.ifsc}
-                    onChange={update("ifsc")}
-                    style={{ textTransform: "uppercase" }}
-                  />
-                </label>
-                <label className="admin-settings-field">
-                  <span>Bank name (optional)</span>
-                  <input
-                    type="text"
-                    maxLength={100}
-                    value={form.bankName}
-                    onChange={update("bankName")}
-                  />
-                </label>
-              </div>
-              <small className="pay-account-warning">
-                Bank-account QRs work in BHIM and most bank apps, but some UPI
-                apps refuse them. A UPI ID linked to this account works
-                everywhere, so prefer it if the association has one.
-              </small>
-            </>
-          )}
+          <label className="admin-settings-field">
+            <span>UPI ID</span>
+            <input
+              type="text"
+              required
+              autoComplete="off"
+              placeholder="association@sbi"
+              value={form.upiId}
+              onChange={update("upiId")}
+            />
+          </label>
+          <small className="admin-settings-meta">
+            Use the UPI ID linked to the association's bank account. A
+            merchant UPI ID (PhonePe Business, Paytm Business or the bank's
+            business UPI) is the most reliable for collecting payments.
+          </small>
 
           <div className="pay-account-actions">
             <button

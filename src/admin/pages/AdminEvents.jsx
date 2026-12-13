@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { adminRequest, formatDate } from "../api.js";
+import { confirmDialog } from "../components/AdminDialog.jsx";
 
 const emptyForm = {
   title: "",
@@ -89,7 +90,11 @@ function AdminEvents() {
   };
 
   const remove = async (item) => {
-    if (!window.confirm(`Delete "${item.title}"?`)) return;
+    const confirmed = await confirmDialog(
+      `"${item.title}" will be removed from the public events page.`,
+      { title: "Delete event", confirmLabel: "Delete", danger: true }
+    );
+    if (!confirmed) return;
 
     try {
       setBusyId(item._id);

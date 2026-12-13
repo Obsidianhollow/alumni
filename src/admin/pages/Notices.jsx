@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { adminRequest, formatDate } from "../api.js";
+import { confirmDialog } from "../components/AdminDialog.jsx";
 
 function Notices() {
   const [notices, setNotices] = useState([]);
@@ -76,9 +77,11 @@ function Notices() {
   };
 
   const remove = async (notice) => {
-    if (!window.confirm(`Delete "${notice.title}"? This cannot be undone.`)) {
-      return;
-    }
+    const confirmed = await confirmDialog(
+      `"${notice.title}" will be removed. This cannot be undone.`,
+      { title: "Delete notice", confirmLabel: "Delete", danger: true }
+    );
+    if (!confirmed) return;
 
     try {
       setBusyId(notice._id);

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { adminRequest, formatCurrency, formatDate } from "../api.js";
 import PaymentAccountSettings from "../components/PaymentAccountSettings.jsx";
+import { confirmDialog } from "../components/AdminDialog.jsx";
 
 function Settings() {
   const [fee, setFee] = useState(null);
@@ -26,13 +27,12 @@ function Settings() {
 
     const nextAmount = Number(amount);
 
-    if (
-      !window.confirm(
-        `Change the membership fee from ${formatCurrency(fee.amount)} to ${formatCurrency(nextAmount)}? New payments will use this amount.`
-      )
-    ) {
-      return;
-    }
+    const confirmed = await confirmDialog(
+      `New payments will use ${formatCurrency(nextAmount)} instead of ${formatCurrency(fee.amount)}. Applications that already paid keep their original amount.`,
+      { title: "Update membership fee", confirmLabel: "Save fee" }
+    );
+
+    if (!confirmed) return;
 
     try {
       setSaving(true);

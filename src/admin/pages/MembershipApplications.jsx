@@ -8,6 +8,7 @@ import {
   formatDate,
   PAYMENT_STATUS_LABELS,
 } from "../api.js";
+import { confirmDialog, promptDialog } from "../components/AdminDialog.jsx";
 
 const PAGE_SIZE = 10;
 
@@ -62,33 +63,50 @@ function ApplicationDetail({ applicationId, onClose, onChanged }) {
     }
   };
 
-  const approve = () => {
-    const remarks = window.prompt(
-      "Approving activates the lifetime membership. Remarks (optional):",
-      ""
-    );
+  const approve = async () => {
+    const remarks = await promptDialog("Approving activates the lifetime membership.", {
+      title: "Approve membership",
+      confirmLabel: "Approve",
+      label: "Remarks",
+      placeholder: "Optional",
+    });
     if (remarks !== null) runAction("approve", { remarks });
   };
 
-  const reject = () => {
+  const reject = async () => {
     const paid = application.payment.paymentStatus === "verified";
-    const remarks = window.prompt(
+    const remarks = await promptDialog(
       paid
-        ? "This applicant has already paid and will need a refund. Reason for rejecting:"
-        : "Reason for rejecting this application:"
+        ? "This applicant has already paid and will need a refund."
+        : "The applicant will see this reason.",
+      {
+        title: "Reject application",
+        confirmLabel: "Reject",
+        danger: true,
+        required: true,
+        label: "Reason",
+      }
     );
-    if (remarks?.trim()) runAction("reject", { remarks });
+    if (remarks) runAction("reject", { remarks });
   };
 
-  const verifyPayment = () => {
-    if (window.confirm("Confirm this payment was received?")) {
-      runAction("payment/verify");
-    }
+  const verifyPayment = async () => {
+    const confirmed = await confirmDialog("Confirm this payment was received.", {
+      title: "Verify payment",
+      confirmLabel: "Payment received",
+    });
+    if (confirmed) runAction("payment/verify");
   };
 
-  const rejectPayment = () => {
-    const reason = window.prompt("Reason for rejecting this payment:");
-    if (reason?.trim()) runAction("payment/reject", { reason });
+  const rejectPayment = async () => {
+    const reason = await promptDialog("The applicant can submit a new payment after this.", {
+      title: "Reject payment",
+      confirmLabel: "Reject payment",
+      danger: true,
+      required: true,
+      label: "Reason",
+    });
+    if (reason) runAction("payment/reject", { reason });
   };
 
   const payment = application?.payment;
