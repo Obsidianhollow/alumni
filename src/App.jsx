@@ -47,7 +47,6 @@ import FoundingMember from "./pages/FoundingMember.jsx";
 import Membership from "./membership-temp/Membership.jsx";
 import MembershipStatus from "./membership-temp/MembershipStatus.jsx";
 import Payment from "./membership-temp/Payment.jsx";
-import Admin from "./membership-temp/Admin.jsx";
 
 // =========================================
 // ADMIN DASHBOARD COMPONENTS
@@ -56,6 +55,8 @@ import Admin from "./membership-temp/Admin.jsx";
 import AdminLayout from "./admin/layouts/AdminLayout.jsx";
 import Dashboard from "./admin/pages/Dashboard.jsx";
 import AdminLogin from "./admin/pages/AdminLogin.jsx";
+import Members from "./admin/pages/Members.jsx";
+import MembershipApplications from "./admin/pages/MembershipApplications.jsx";
 
 // =========================================
 // MEMBER COMPONENTS
@@ -268,16 +269,12 @@ function App() {
 
           <Route
             path="members"
-            element={
-              <AdminPlaceholder title="Members" />
-            }
+            element={<Members />}
           />
 
           <Route
             path="membership"
-            element={
-              <AdminPlaceholder title="Membership Management" />
-            }
+            element={<MembershipApplications />}
           />
 
           <Route
@@ -321,13 +318,6 @@ function App() {
               <AdminPlaceholder title="Settings" />
             }
           />
-
-          {/* OLD MEMBERSHIP ADMIN DEMO */}
-          <Route
-            path="memberships"
-            element={<Admin />}
-          />
-
         </Route>
 
         {/* =================================

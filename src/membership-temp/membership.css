@@ -591,6 +591,7 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.25s ease;
+  text-decoration: none;
 }
 
 .membership-primary-button:hover {
@@ -2017,4 +2018,165 @@
   .membership-admin-footer {
     flex-direction: column;
   }
+}
+
+/* =========================================
+   DYNAMIC UPI QR PAYMENT
+========================================= */
+
+.upi-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.upi-state p {
+  max-width: 520px;
+  margin: 0;
+  color: #807575;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.upi-state .membership-primary-button {
+  width: auto;
+  margin-top: 14px;
+}
+
+.upi-state-icon-warn { color: #fe7f2d; }
+.upi-state-icon-ok { color: #2f7d4f; }
+.upi-state-icon-wait { color: #233d4d; }
+
+.upi-spin {
+  color: #b31f35;
+  animation: upi-spin 0.9s linear infinite;
+}
+
+@keyframes upi-spin {
+  to { transform: rotate(360deg); }
+}
+
+.upi-pay-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.upi-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid rgba(35, 61, 77, 0.12);
+  border-radius: 12px;
+}
+
+.upi-qr-box img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  image-rendering: pixelated;
+}
+
+.upi-qr-box strong {
+  color: #233d4d;
+  font-size: 22px;
+}
+
+.upi-qr-box small {
+  color: #807575;
+  font-size: 11px;
+}
+
+.upi-steps {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  color: #625b5b;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.upi-open-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  background: #233d4d;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.upi-open-app:hover { background: #1a2e3a; }
+
+.upi-hint {
+  margin: 8px 0 0;
+  color: #918583;
+  font-size: 11px;
+}
+
+.upi-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 7px 12px;
+  background: transparent;
+  border: 1px dashed rgba(35, 61, 77, 0.3);
+  border-radius: 6px;
+  color: #233d4d;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.upi-divider {
+  margin: 32px 0 26px;
+  border-top: 1px solid #e9e2dc;
+}
+
+.upi-file-field { margin-top: 18px; }
+
+.upi-file-picker {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px dashed rgba(35, 61, 77, 0.3);
+  border-radius: 8px;
+  color: #625b5b;
+  font-size: 12px;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.upi-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.membership-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 680px) {
+  .upi-pay-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .upi-pay-details { text-align: center; }
+
+  .membership-payment-main-card { padding: 24px; }
 }

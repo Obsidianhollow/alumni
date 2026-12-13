@@ -1,12 +1,34 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../css/AuthModal.css";
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5001";
+
+const postJson = async (path, body) => {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(body),
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Something went wrong. Please try again.");
+  }
+
+  return result;
+};
 
 function AuthModal({
   isOpen,
   mode,
   onClose,
   onModeChange,
+  onAuthSuccess,
 }) {
   const [formData, setFormData] = useState({
     name: "",
@@ -19,7 +41,9 @@ function AuthModal({
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
+  const navigate = useNavigate();
   const isLogin = mode === "login";
 
   useEffect(() => {
@@ -67,7 +91,7 @@ function AuthModal({
     setMessageType(type);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const email = formData.email.trim();
@@ -106,25 +130,35 @@ function AuthModal({
       }
     }
 
-    /*
-      FRONTEND DEMO ONLY
+    try {
+      setLoading(true);
 
-      Connect your backend, Firebase or Supabase
-      authentication here before using this in production.
-    */
-
-    console.log(
-      isLogin ? "Login submitted" : "Signup submitted",
-      {
-        name: isLogin ? undefined : formData.name,
-        email,
+      if (!isLogin) {
+        await postJson("/api/auth/register", {
+          fullName: formData.name.trim(),
+          email,
+          password: formData.password,
+        });
       }
-    );
 
-    showFeedback(
-      "Your form is valid! Authentication is not connected yet.",
-      "success"
-    );
+      const result = await postJson("/api/auth/login", {
+        email,
+        password: formData.password,
+      });
+
+      onAuthSuccess?.(result.data);
+      window.dispatchEvent(new Event("member-auth-changed"));
+      onClose();
+      navigate("/membership");
+    } catch (error) {
+      showFeedback(
+        error instanceof TypeError
+          ? "Unable to connect to the server. Please try again."
+          : error.message
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleForgotPassword = () => {
@@ -339,8 +373,13 @@ function AuthModal({
           <button
             type="submit"
             className="auth-submit-button"
+            disabled={loading}
           >
-            {isLogin ? "Sign in" : "Create account"}
+            {loading
+              ? "Please wait..."
+              : isLogin
+                ? "Sign in"
+                : "Create account"}
           </button>
         </form>
 

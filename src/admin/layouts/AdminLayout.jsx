@@ -8,7 +8,7 @@ import Sidebar from "../components/Sidebar.jsx";
 import Topbar from "../components/Topbar.jsx";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+  import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 function AdminLayout() {
   const navigate = useNavigate();
@@ -154,7 +154,6 @@ function AdminLayout() {
     "/admin/admins": "Admin Access",
     "/admin/reports": "Reports",
     "/admin/settings": "Settings",
-    "/admin/memberships": "Membership Demo",
   };
 
   const currentTitle =
@@ -229,7 +228,7 @@ function AdminLayout() {
         />
 
         <main className="admin-content">
-          <Outlet />
+          <Outlet context={{ admin }} />
         </main>
 
       </div>

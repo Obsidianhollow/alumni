@@ -9,6 +9,9 @@ import {
 import AuthModal from "./AuthModal.jsx";
 import "../css/Navbar.css";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5001";
+
 // =========================================
 // NAVIGATION LINKS
 // =========================================
@@ -61,6 +64,40 @@ function Navbar() {
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [member, setMember] = useState(null);
+
+  // =========================================
+  // LOAD LOGGED-IN MEMBER
+  // =========================================
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(`${API_BASE_URL}/api/auth/me`, {
+      credentials: "include",
+      signal: controller.signal,
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((result) => setMember(result?.success ? result.data : null))
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await fetch(`${API_BASE_URL}/api/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+    } finally {
+      setMember(null);
+      closeMenu();
+      window.dispatchEvent(new Event("member-auth-changed"));
+    }
+  };
+
+  const firstName = member?.fullName?.split(" ")[0] || "Account";
 
   // =========================================
   // CLOSE MOBILE MENU
@@ -291,21 +328,43 @@ function Navbar() {
             {/* DESKTOP AUTH BUTTONS */}
 
             <div className="auth-buttons">
-              <button
-                type="button"
-                className="login-button"
-                onClick={() => openAuth("login")}
-              >
-                Login
-              </button>
+              {member ? (
+                <>
+                  <Link
+                    to="/membership/status"
+                    className="login-button"
+                    title={member.email}
+                  >
+                    Hi, {firstName}
+                  </Link>
 
-              <button
-                type="button"
-                className="signup-button"
-                onClick={() => openAuth("signup")}
-              >
-                Sign up
-              </button>
+                  <button
+                    type="button"
+                    className="signup-button"
+                    onClick={handleLogout}
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="login-button"
+                    onClick={() => openAuth("login")}
+                  >
+                    Login
+                  </button>
+
+                  <button
+                    type="button"
+                    className="signup-button"
+                    onClick={() => openAuth("signup")}
+                  >
+                    Sign up
+                  </button>
+                </>
+              )}
             </div>
 
             {/* MOBILE MENU BUTTON */}
@@ -426,21 +485,43 @@ function Navbar() {
             {/* MOBILE AUTH BUTTONS */}
 
             <div className="mobile-auth-buttons">
-              <button
-                type="button"
-                className="mobile-login-button"
-                onClick={() => openAuth("login")}
-              >
-                Login
-              </button>
+              {member ? (
+                <>
+                  <Link
+                    to="/membership/status"
+                    className="mobile-login-button"
+                    onClick={closeMenu}
+                  >
+                    Hi, {firstName}
+                  </Link>
 
-              <button
-                type="button"
-                className="mobile-signup-button"
-                onClick={() => openAuth("signup")}
-              >
-                Sign up
-              </button>
+                  <button
+                    type="button"
+                    className="mobile-signup-button"
+                    onClick={handleLogout}
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="mobile-login-button"
+                    onClick={() => openAuth("login")}
+                  >
+                    Login
+                  </button>
+
+                  <button
+                    type="button"
+                    className="mobile-signup-button"
+                    onClick={() => openAuth("signup")}
+                  >
+                    Sign up
+                  </button>
+                </>
+              )}
             </div>
 
           </div>
@@ -454,6 +535,7 @@ function Navbar() {
         mode={authMode}
         onClose={closeAuth}
         onModeChange={setAuthMode}
+        onAuthSuccess={setMember}
       />
     </>
   );

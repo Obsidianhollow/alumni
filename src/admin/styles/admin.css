@@ -1279,3 +1279,351 @@
     transform: rotate(360deg);
   }
 }
+
+/* =========================================
+   SHARED: ALERTS, EMPTY STATES, BADGES
+========================================= */
+
+.admin-alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.admin-alert-error {
+  color: var(--admin-red);
+  background: var(--admin-surface-soft);
+  border: 1px solid var(--admin-red);
+}
+
+.admin-empty {
+  padding: 24px;
+  color: var(--admin-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  color: var(--admin-muted);
+  background: var(--admin-surface-soft);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.badge-approved,
+.badge-verified,
+.badge-active {
+  color: var(--admin-green);
+}
+
+.badge-pending,
+.badge-verification_pending {
+  color: var(--admin-orange);
+}
+
+.badge-rejected,
+.badge-failed {
+  color: var(--admin-red);
+}
+
+.pending-item-button {
+  width: 100%;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* =========================================
+   LIST PAGES (MEMBERS, MEMBERSHIP)
+========================================= */
+
+.admin-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.admin-list-header h2 {
+  color: var(--admin-text);
+  font-size: 22px;
+}
+
+.admin-list-header p {
+  margin-top: 4px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.admin-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(320px, 100%);
+  padding: 9px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--admin-muted);
+  background: var(--admin-surface);
+}
+
+.admin-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: var(--admin-text);
+  background: transparent;
+  font-size: 13px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-tabs button {
+  padding: 8px 14px;
+  border: 1px solid var(--admin-border);
+  border-radius: 20px;
+  color: var(--admin-muted);
+  background: var(--admin-surface);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-tabs button.active {
+  border-color: var(--admin-sidebar);
+  color: #ffffff;
+  background: var(--admin-sidebar);
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: var(--admin-surface);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--admin-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-table th {
+  color: var(--admin-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.admin-table td {
+  color: var(--admin-text);
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table code {
+  font-size: 11px;
+}
+
+.admin-table-clickable {
+  cursor: pointer;
+}
+
+.admin-table-clickable:hover td {
+  background: var(--admin-surface-soft);
+}
+
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.admin-pagination button {
+  padding: 8px 14px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--admin-text);
+  background: var(--admin-surface);
+  cursor: pointer;
+}
+
+.admin-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   APPLICATION DETAIL DRAWER
+========================================= */
+
+.admin-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(20, 33, 42, 0.45);
+}
+
+.admin-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: min(460px, 100%);
+  height: 100%;
+  padding: 24px;
+  overflow-y: auto;
+  color: var(--admin-text);
+  background: var(--admin-surface);
+}
+
+.admin-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-drawer-header h3 {
+  margin-top: 8px;
+  font-size: 20px;
+}
+
+.admin-icon-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--admin-text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.admin-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-detail-section h4 {
+  margin-bottom: 8px;
+  color: var(--admin-gold);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.admin-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--admin-border);
+  font-size: 12px;
+}
+
+.admin-detail-row span {
+  color: var(--admin-muted);
+}
+
+.admin-detail-row strong {
+  text-align: right;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.admin-proof {
+  display: block;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  color: var(--admin-text);
+  text-decoration: none;
+}
+
+.admin-proof img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  background: var(--admin-surface-soft);
+}
+
+.admin-proof span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.admin-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.admin-button {
+  flex: 1;
+  min-width: 160px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-button-primary {
+  color: #ffffff;
+  background: var(--admin-green);
+}
+
+.admin-button-danger {
+  border-color: var(--admin-red);
+  color: var(--admin-red);
+  background: transparent;
+}

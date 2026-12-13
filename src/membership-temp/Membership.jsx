@@ -1,7 +1,10 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./membership.css";
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 // =========================================
 // INITIAL FORM DATA
@@ -44,8 +47,62 @@ const contributionOptions = [
 
 function Membership() {
   const [form, setForm] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
   const [otherContribution, setOtherContribution] = useState("");
+  const [member, setMember] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [application, setApplication] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  // =========================================
+  // LOAD LOGGED-IN MEMBER AND EXISTING APPLICATION
+  // =========================================
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const meResponse = await fetch(`${API_BASE_URL}/api/auth/me`, {
+          credentials: "include",
+        });
+
+        if (!meResponse.ok) {
+          setMember(null);
+          setApplication(null);
+          return;
+        }
+
+        const { data: profile } = await meResponse.json();
+        setMember(profile);
+        setError("");
+        setForm((previous) => ({
+          ...previous,
+          fullName: profile.fullName || "",
+          email: profile.email || "",
+          mobile: profile.phone || "",
+          passingYear: profile.graduationYear || "",
+        }));
+
+        const appResponse = await fetch(
+          `${API_BASE_URL}/api/membership/my-application`,
+          { credentials: "include" }
+        );
+
+        if (appResponse.ok) {
+          const { data } = await appResponse.json();
+          setApplication(data);
+        }
+      } catch {
+        setError("Unable to connect to the server. Please try again.");
+      } finally {
+        setAuthChecked(true);
+      }
+    };
+
+    load();
+    window.addEventListener("member-auth-changed", load);
+
+    return () => window.removeEventListener("member-auth-changed", load);
+  }, []);
 
   // =========================================
   // HANDLE INPUT CHANGES
@@ -77,52 +134,70 @@ function Membership() {
   // HANDLE FORM SUBMISSION
   // =========================================
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setError("");
 
-    if (!form.declaration) {
-      alert("Please accept the declaration before submitting.");
+    if (!member) {
+      setError("Please log in before submitting your application.");
       return;
     }
 
-    const applicationData = {
-      ...form,
-      otherContribution: form.contributions.includes("Other")
-        ? otherContribution
-        : "",
-      registrationFee: 1000,
-      paymentStatus: "Not Paid",
-      applicationStatus: "Submitted",
-    };
+    if (!form.declaration) {
+      setError("Please accept the declaration before submitting.");
+      return;
+    }
 
-    // Frontend demonstration only.
-    // Actual saving will be enabled after backend integration.
+    try {
+      setSubmitting(true);
 
-    console.log("Membership Application:", applicationData);
+      const response = await fetch(`${API_BASE_URL}/api/membership/applications`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: form.fullName,
+          nameAtSchool: form.schoolName,
+          passingYear: form.passingYear,
+          classStream: form.classStream,
+          dateOfBirth: form.dob,
+          gender: form.gender,
+          phone: form.mobile,
+          address: form.address,
+          cityCountry: form.cityCountry,
+          profession: form.profession,
+          organization: form.organization,
+          contributions: form.contributions,
+          otherContribution,
+          participate: form.participate,
+          communication: form.communication,
+          declarationAccepted: form.declaration,
+          declarationPlace: form.place,
+          declarationDate: form.declarationDate,
+        }),
+      });
 
-    setSubmitted(true);
+      const result = await response.json().catch(() => ({}));
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+      if (!response.ok || !result.success) {
+        setError(result.message || "Submission failed. Please try again.");
+        return;
+      }
+
+      setApplication(result.data);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setError("Unable to connect to the server. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   // =========================================
-  // RESET FORM
+  // SUCCESS / ALREADY APPLIED SCREEN
   // =========================================
 
-  const resetForm = () => {
-    setForm(initialForm);
-    setOtherContribution("");
-    setSubmitted(false);
-  };
-
-  // =========================================
-  // SUCCESS SCREEN
-  // =========================================
-
-  if (submitted) {
+  if (application) {
     return (
       <section className="membership-page">
         <div className="membership-success-card">
@@ -135,33 +210,30 @@ function Membership() {
             AGCS HALDIA ALUMNI ASSOCIATION
           </span>
 
-          <h1>Thank You for Registering!</h1>
+          <h1>Application Submitted!</h1>
 
           <p>
-            Your form has been completed successfully in this
-            frontend demonstration. Actual submission and
-            reference number generation will be enabled after
-            backend integration.
+            Your membership application has been received.
+            Keep your reference number for future communication.
           </p>
 
           <div className="membership-success-info">
-            <span>Membership Registration Fee</span>
+            <span>Application Reference</span>
 
-            <strong>₹1,000</strong>
+            <strong>{application.applicationReference}</strong>
 
             <small>
-              Payment will be available only after administrator
-              verification and approval.
+              Status: {application.applicationStatus}. Payment will
+              be available after administrator approval.
             </small>
           </div>
 
-          <button
-            type="button"
+          <Link
+            to="/membership/status"
             className="membership-primary-button"
-            onClick={resetForm}
           >
-            Back to Registration
-          </button>
+            Check Application Status
+          </Link>
 
           <Link
             to="/"
@@ -268,6 +340,17 @@ function Membership() {
           </div>
 
         </div>
+
+        {authChecked && !member && (
+          <div className="membership-payment-note">
+            <span className="membership-note-icon">!</span>
+            <p>
+              Please log in using the <strong>Login</strong> button
+              at the top of the page before filling this form.
+              Don't have an account? Use <strong>Sign up</strong>.
+            </p>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
 
@@ -464,9 +547,9 @@ function Membership() {
                   name="email"
                   type="email"
                   value={form.email}
-                  onChange={handleChange}
-                  placeholder="Enter email address"
+                  placeholder="Log in to fill your email"
                   autoComplete="email"
+                  readOnly
                   required
                 />
 
@@ -890,11 +973,18 @@ function Membership() {
               Fields marked with <strong>*</strong> are required.
             </p>
 
+            {error && (
+              <div className="membership-payment-message" role="alert">
+                {error}
+              </div>
+            )}
+
             <button
               type="submit"
               className="membership-primary-button"
+              disabled={submitting}
             >
-              Submit Application <span>↗</span>
+              {submitting ? "Submitting..." : <>Submit Application <span>↗</span></>}
             </button>
 
             <small>
