@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Search,
   Bell,
@@ -24,6 +25,7 @@ function Topbar({
   },
   onLogout,
 }) {
+  const navigate = useNavigate();
   const [profileOpen, setProfileOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
 
@@ -116,7 +118,13 @@ function Topbar({
                 <span>My Account</span>
               </div>
 
-              <button type="button" onClick={() => setProfileOpen(false)}>
+              <button
+                type="button"
+                onClick={() => {
+                  setProfileOpen(false);
+                  navigate("/admin/account");
+                }}
+              >
                 <Settings size={16} />
                 Account Settings
               </button>

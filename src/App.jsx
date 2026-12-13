@@ -59,6 +59,8 @@ import AdminLogin from "./admin/pages/AdminLogin.jsx";
 import Members from "./admin/pages/Members.jsx";
 import MembershipApplications from "./admin/pages/MembershipApplications.jsx";
 import Settings from "./admin/pages/Settings.jsx";
+import Account from "./admin/pages/Account.jsx";
+import Reports from "./admin/pages/Reports.jsx";
 import Notices from "./admin/pages/Notices.jsx";
 import AdminEvents from "./admin/pages/AdminEvents.jsx";
 import Donations from "./admin/pages/Donations.jsx";
@@ -124,29 +126,6 @@ function PublicLayout() {
 
       <Footer />
     </>
-  );
-}
-
-// =========================================
-// ADMIN PLACEHOLDER PAGES
-// =========================================
-
-function AdminPlaceholder({ title }) {
-  return (
-    <section className="admin-placeholder">
-      <div className="admin-page-heading">
-        <p className="admin-eyebrow">
-          ALUMNI ASSOCIATION
-        </p>
-
-        <h1>{title}</h1>
-
-        <p>
-          This section is being prepared. Its management
-          features will be connected in upcoming steps.
-        </p>
-      </div>
-    </section>
   );
 }
 
@@ -324,14 +303,17 @@ function App() {
 
           <Route
             path="reports"
-            element={
-              <AdminPlaceholder title="Reports" />
-            }
+            element={<Reports />}
           />
 
           <Route
             path="settings"
             element={<Settings />}
+          />
+
+          <Route
+            path="account"
+            element={<Account />}
           />
         </Route>
 

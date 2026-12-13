@@ -154,6 +154,7 @@ function AdminLayout() {
     "/admin/admins": "Admin Access",
     "/admin/reports": "Reports",
     "/admin/settings": "Settings",
+    "/admin/account": "Account",
   };
 
   const currentTitle =
@@ -228,7 +229,7 @@ function AdminLayout() {
         />
 
         <main className="admin-content">
-          <Outlet context={{ admin }} />
+          <Outlet context={{ admin, setAdmin }} />
         </main>
 
       </div>

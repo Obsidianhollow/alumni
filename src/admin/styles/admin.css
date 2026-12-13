@@ -1637,6 +1637,14 @@
   background: var(--admin-green);
 }
 
+.admin-export-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 .admin-button-danger {
   border-color: var(--admin-red);
   color: var(--admin-red);

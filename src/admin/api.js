@@ -20,6 +20,25 @@ export async function adminRequest(path, { method = "GET", body } = {}) {
   return result.data;
 }
 
+export async function adminDownload(path, filename) {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result.message || "Download failed. Please try again.");
+  }
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 export const formatDate = (value) =>
   value
     ? new Date(value).toLocaleDateString("en-IN", {
