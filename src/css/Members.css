@@ -1,0 +1,86 @@
+.member-card-initials,
+.member-photo-preview {
+  display: grid;
+  place-items: center;
+  background: #d8d9d5;
+  color: #233d4d;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.member-card-initials {
+  position: absolute;
+  inset: 0;
+  font-size: 64px;
+}
+
+.member-photo-bar {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 16px 18px;
+  align-items: center;
+  margin: 0 0 28px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #d9d5cc;
+}
+
+.member-photo-bar img,
+.member-photo-preview {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.member-photo-bar strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.member-photo-bar p {
+  margin: 0;
+  color: #56636a;
+  font-size: 14px;
+}
+
+.member-photo-bar input {
+  margin-top: 10px;
+}
+
+.member-photo-bar button {
+  border: 0;
+  padding: 12px 16px;
+  background: #fe7f2d;
+  color: #172f40;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.member-photo-bar button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.member-photo-message {
+  grid-column: 2 / -1;
+}
+
+.member-cards-controls {
+  grid-template-columns: 1fr;
+}
+
+.member-cards-status {
+  margin: 0;
+  color: #56636a;
+}
+
+@media (max-width: 700px) {
+  .member-photo-bar {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .member-photo-bar button {
+    grid-column: 1 / -1;
+  }
+}

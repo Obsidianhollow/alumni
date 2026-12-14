@@ -20,5 +20,6 @@ export function presentEvent(event, index) {
     imageHeading: event.imageHeading || event.title,
     time: event.time || "To be announced",
     venue: event.venue || "To be announced",
+    registrationUrl: event.registrationUrl || "",
   };
 }

@@ -17,6 +17,7 @@ import {
 import TopBarTemp from "./components/TopBarTemp.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import EventPopup from "./components/EventPopup.jsx";
 
 // =========================================
 // HOME COMPONENTS
@@ -37,6 +38,7 @@ import GalleryPage from "./pages/GalleryPage.jsx";
 import EventsPage from "./pages/EventPage.jsx";
 import AlumniAchivment from "./pages/AlumniAchivment.jsx";
 import AlumniDirectory from "./pages/AlumniDirectory.jsx";
+import MemberCards from "./pages/Members.jsx";
 import CoreCommitteeMembers from "./pages/CoreCommitteeMembers.jsx";
 import FoundingMember from "./pages/FoundingMember.jsx";
 
@@ -119,6 +121,7 @@ function PublicLayout() {
     <>
       <TopBarTemp />
       <Navbar />
+      <EventPopup />
 
       <main>
         <Outlet />
@@ -199,6 +202,11 @@ function App() {
           <Route
             path="/about/alumni-directory"
             element={<AlumniDirectory />}
+          />
+
+          <Route
+            path="/members"
+            element={<MemberCards />}
           />
 
           <Route

@@ -183,6 +183,17 @@ function EventsPage() {
 
               </div>
 
+              {event.registrationUrl && (
+                <a
+                  className="events-register-link"
+                  href={event.registrationUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Register
+                </a>
+              )}
+
               <div className="events-history-bottom">
                 <span>ASSEMBLY OF GOD CHURCH SCHOOL</span>
                 <span>HALDIA</span>
