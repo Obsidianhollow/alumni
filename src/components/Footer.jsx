@@ -21,7 +21,7 @@ import "../css/Footer.css";
 const socialLinks = [
   {
     name: "Facebook",
-    url: "https://www.facebook.com/share/1PkpQV2mxc/",
+    url: "https://www.facebook.com/share/g/1E13SECLMn/",
     icon: FaFacebookF,
   },
   {

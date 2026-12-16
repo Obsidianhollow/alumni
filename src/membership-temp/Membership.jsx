@@ -14,7 +14,7 @@ const initialForm = {
   fullName: "",
   schoolName: "",
   passingYear: "",
-  classStream: "",
+  class: "",
   dob: "",
   gender: "",
   mobile: "",
@@ -34,7 +34,6 @@ const initialForm = {
 const contributionOptions = [
   "Mentoring",
   "Career Guidance",
-  "Placement Support",
   "Academic Support",
   "Events",
   "School Development",
