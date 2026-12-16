@@ -411,7 +411,8 @@
 }
 
 .founder-designation {
-  display: inline-block;
+  display: block;
+  margin-bottom: 8px;
   color: var(--founders-burgundy);
   font-size: 10px;
   font-weight: 800;
@@ -421,7 +422,8 @@
 }
 
 .founder-card-details h3 {
-  display: inline-block;
+  display: block;
+  width: 100%;
   margin: 12px 0 8px;
   color: var(--founders-navy);
   font-family: "Cloister Black", serif;
@@ -429,8 +431,9 @@
   line-height: 1.3;
   letter-spacing: 0;
   font-weight: 400;
-  transform: scaleX(0.82);
-  transform-origin: left center;
+  transform: none;
+  text-align: left;
+  overflow-wrap: break-word;
 }
 
 .founder-card-details > p {
