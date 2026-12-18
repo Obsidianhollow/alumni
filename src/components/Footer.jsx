@@ -121,6 +121,7 @@ function Footer() {
               <Link to="/about/alumni-directory">
                 Alumni Directory
               </Link>
+              <Link to="/members">Members</Link>
               <Link to="/about/alumni-achievements">
                 Alumni Achievements
               </Link>

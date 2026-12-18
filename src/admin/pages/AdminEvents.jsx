@@ -11,6 +11,8 @@ const emptyForm = {
   time: "",
   venue: "",
   imageHeading: "",
+  registrationUrl: "",
+  showPopup: false,
   isPublished: true,
 };
 
@@ -21,6 +23,7 @@ function AdminEvents() {
   const [loaded, setLoaded] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [image, setImage] = useState(null);
+  const [popupImage, setPopupImage] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
   const [busyId, setBusyId] = useState(null);
@@ -42,6 +45,7 @@ function AdminEvents() {
   const edit = (item) => {
     setEditingId(item._id);
     setImage(null);
+    setPopupImage(null);
     setError("");
     setMessage("");
     setForm({
@@ -52,6 +56,8 @@ function AdminEvents() {
       time: item.time || "",
       venue: item.venue || "",
       imageHeading: item.imageHeading || "",
+      registrationUrl: item.registrationUrl || "",
+      showPopup: Boolean(item.showPopup),
       isPublished: item.isPublished,
     });
   };
@@ -63,9 +69,13 @@ function AdminEvents() {
 
     const body = new FormData();
     Object.entries(form).forEach(([key, value]) => {
-      body.append(key, key === "isPublished" ? String(value) : value);
+      body.append(
+        key,
+        key === "isPublished" || key === "showPopup" ? String(value) : value
+      );
     });
     if (image) body.append("image", image);
+    if (popupImage) body.append("popupImage", popupImage);
 
     try {
       setSaving(true);
@@ -80,6 +90,7 @@ function AdminEvents() {
       );
       setForm(emptyForm);
       setImage(null);
+      setPopupImage(null);
       setEditingId(null);
       setMessage(editingId ? "Event updated." : "Event created.");
     } catch (err) {
@@ -117,7 +128,7 @@ function AdminEvents() {
       <div className="admin-list-header">
         <div>
           <h2>Events</h2>
-          <p>Shown on the home page and the events page. Display only, no registration.</p>
+          <p>Shown on the home page and the events page. One published event can open as the landing popup.</p>
         </div>
       </div>
 
@@ -166,12 +177,40 @@ function AdminEvents() {
           />
         </label>
         <label className="admin-settings-field">
-          <span>Image (JPG, PNG or WEBP, optional)</span>
+          <span>Registration link</span>
+          <input
+            name="registrationUrl"
+            type="url"
+            maxLength={500}
+            placeholder="https://"
+            value={form.registrationUrl}
+            onChange={update}
+          />
+        </label>
+        <label className="admin-settings-field">
+          <span>Event photo (JPG, PNG or WEBP, optional)</span>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={(event) => setImage(event.target.files?.[0] || null)}
           />
+        </label>
+        <label className="admin-settings-field">
+          <span>Popup poster (JPG, PNG or WEBP, optional)</span>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(event) => setPopupImage(event.target.files?.[0] || null)}
+          />
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            name="showPopup"
+            checked={form.showPopup}
+            onChange={update}
+          />{" "}
+          Show as a popup when someone opens the site
         </label>
         <label>
           <input
@@ -226,6 +265,7 @@ function AdminEvents() {
                 <td>
                   <span className={`admin-badge ${item.isPublished ? "badge-approved" : "badge-pending"}`}>
                     {item.isPublished ? "visible" : "hidden"}
+                    {item.showPopup ? " · popup" : ""}
                   </span>
                 </td>
                 <td>

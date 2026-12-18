@@ -17,6 +17,7 @@ import {
 import TopBarTemp from "./components/TopBarTemp.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import EventPopup from "./components/EventPopup.jsx";
 
 // =========================================
 // HOME COMPONENTS
@@ -37,6 +38,7 @@ import GalleryPage from "./pages/GalleryPage.jsx";
 import EventsPage from "./pages/EventPage.jsx";
 import AlumniAchivment from "./pages/AlumniAchivment.jsx";
 import AlumniDirectory from "./pages/AlumniDirectory.jsx";
+import MemberCards from "./pages/Members.jsx";
 import CoreCommitteeMembers from "./pages/CoreCommitteeMembers.jsx";
 import FoundingMember from "./pages/FoundingMember.jsx";
 
@@ -75,6 +77,7 @@ import {
 // =========================================
 
 import MemberRegister from "./pages/MemberRegister.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
 
 // =========================================
 // SCROLL TO TOP
@@ -119,6 +122,7 @@ function PublicLayout() {
     <>
       <TopBarTemp />
       <Navbar />
+      <EventPopup />
 
       <main>
         <Outlet />
@@ -202,6 +206,11 @@ function App() {
           />
 
           <Route
+            path="/members"
+            element={<MemberCards />}
+          />
+
+          <Route
             path="/about/alumni-achievements"
             element={<AlumniAchivment />}
           />
@@ -236,6 +245,11 @@ function App() {
         <Route
           path="/register"
           element={<MemberRegister />}
+        />
+
+        <Route
+          path="/reset-password"
+          element={<ResetPassword />}
         />
 
         {/* =================================

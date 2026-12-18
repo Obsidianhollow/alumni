@@ -38,10 +38,18 @@ const navLinks = [
         href: "/about/alumni-directory",
       },
       {
+        name: "Members",
+        href: "/members",
+      },
+      {
         name: "Alumni Achievements",
         href: "/about/alumni-achievements",
       },
     ],
+  },
+  {
+    name: "Members",
+    href: "/members",
   },
   {
     name: "Events",
