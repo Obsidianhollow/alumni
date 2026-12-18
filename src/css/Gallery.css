@@ -1017,3 +1017,219 @@
     transition: none;
   }
 }
+
+/* =====================================================
+   25. REFERENCE-STYLE MOSAIC PLACEHOLDERS
+   Mixed widths and heights, with a strict maximum
+   width-to-height ratio of 2:1 for every placeholder.
+   Only the gallery placeholder section is affected.
+===================================================== */
+
+.gallery-page .gallery-page-grid {
+  display: grid !important;
+  width: 100%;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto !important;
+  grid-auto-flow: dense;
+  align-items: start;
+  gap: 12px;
+}
+
+/* Base tile: no fixed row height and no forced spanning */
+.gallery-page .gallery-page-grid .gallery-placeholder-card {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+/*
+  The aspect-ratio values below are all <= 2.
+  Therefore no tile can become wider than twice its height.
+  Column spans create the collage's varied widths.
+*/
+.gallery-page .gallery-page-grid .gallery-item-1 {
+  grid-column: span 3 !important;
+  aspect-ratio: 1.65 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-2 {
+  grid-column: span 3 !important;
+  aspect-ratio: 1.05 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-3 {
+  grid-column: span 2 !important;
+  aspect-ratio: 0.72 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-4 {
+  grid-column: span 4 !important;
+  aspect-ratio: 1.75 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-5 {
+  grid-column: span 2 !important;
+  aspect-ratio: 0.85 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-6 {
+  grid-column: span 2 !important;
+  aspect-ratio: 0.82 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-7 {
+  grid-column: span 2 !important;
+  aspect-ratio: 1.55 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-8 {
+  grid-column: span 3 !important;
+  aspect-ratio: 1.35 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-9 {
+  grid-column: span 3 !important;
+  aspect-ratio: 1.8 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-10 {
+  grid-column: span 4 !important;
+  aspect-ratio: 1.9 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-11 {
+  grid-column: span 2 !important;
+  aspect-ratio: 0.9 / 1;
+}
+
+.gallery-page .gallery-page-grid .gallery-item-12 {
+  grid-column: span 2 !important;
+  aspect-ratio: 1.45 / 1;
+}
+
+/* Plain, uninterrupted grey image placeholder */
+.gallery-page .gallery-page-grid .gallery-placeholder-image {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden;
+  background: #929292;
+}
+
+/* Remove all text, numbers, icons and decorative details */
+.gallery-page .gallery-page-grid .gallery-placeholder-image > *,
+.gallery-page .gallery-page-grid .gallery-placeholder-image::before,
+.gallery-page .gallery-page-grid .gallery-placeholder-image::after,
+.gallery-page .gallery-page-grid .gallery-placeholder-details {
+  display: none !important;
+}
+
+/* Tablet: four-column mosaic; all aspect ratios remain <= 2 */
+@media (max-width: 900px) {
+  .gallery-page .gallery-page-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .gallery-page .gallery-page-grid .gallery-item-1,
+  .gallery-page .gallery-page-grid .gallery-item-2,
+  .gallery-page .gallery-page-grid .gallery-item-8,
+  .gallery-page .gallery-page-grid .gallery-item-9 {
+    grid-column: span 2 !important;
+  }
+
+  .gallery-page .gallery-page-grid .gallery-item-3,
+  .gallery-page .gallery-page-grid .gallery-item-5,
+  .gallery-page .gallery-page-grid .gallery-item-6,
+  .gallery-page .gallery-page-grid .gallery-item-7,
+  .gallery-page .gallery-page-grid .gallery-item-11,
+  .gallery-page .gallery-page-grid .gallery-item-12 {
+    grid-column: span 2 !important;
+  }
+
+  .gallery-page .gallery-page-grid .gallery-item-4,
+  .gallery-page .gallery-page-grid .gallery-item-10 {
+    grid-column: span 4 !important;
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Mobile: two columns, compact collage blocks */
+@media (max-width: 600px) {
+  .gallery-page .gallery-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+
+  .gallery-page .gallery-page-grid .gallery-placeholder-card {
+    grid-column: span 1 !important;
+    aspect-ratio: 1.25 / 1;
+  }
+
+  .gallery-page .gallery-page-grid .gallery-item-3,
+  .gallery-page .gallery-page-grid .gallery-item-5,
+  .gallery-page .gallery-page-grid .gallery-item-6,
+  .gallery-page .gallery-page-grid .gallery-item-11 {
+    aspect-ratio: 0.9 / 1;
+  }
+
+  .gallery-page .gallery-page-grid .gallery-item-1,
+  .gallery-page .gallery-page-grid .gallery-item-2,
+  .gallery-page .gallery-page-grid .gallery-item-4,
+  .gallery-page .gallery-page-grid .gallery-item-7,
+  .gallery-page .gallery-page-grid .gallery-item-8,
+  .gallery-page .gallery-page-grid .gallery-item-9,
+  .gallery-page .gallery-page-grid .gallery-item-10,
+  .gallery-page .gallery-page-grid .gallery-item-12 {
+    aspect-ratio: 1.4 / 1;
+  }
+}
+
+/* =====================================================
+   26. FINAL TILE ORIENTATION
+   Keep placeholder 06 portrait; make every other tile
+   landscape. Applies to all 54 repeated placeholders.
+   Only the gallery placeholder section is affected.
+===================================================== */
+
+/* Landscape placeholders */
+.gallery-page .gallery-page-grid .gallery-placeholder-card:not(.gallery-item-6) {
+  aspect-ratio: 1.6 / 1 !important;
+}
+
+/* Preserve portrait orientation for every 6th tile */
+.gallery-page .gallery-page-grid .gallery-placeholder-card.gallery-item-6 {
+  aspect-ratio: 0.78 / 1 !important;
+}
+
+/* Keep the image surface fitted to its card */
+.gallery-page .gallery-page-grid .gallery-placeholder-card .gallery-placeholder-image {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+}
+
+/* Mobile: same orientation rule */
+@media (max-width: 600px) {
+  .gallery-page .gallery-page-grid .gallery-placeholder-card:not(.gallery-item-6) {
+    aspect-ratio: 1.35 / 1 !important;
+  }
+
+  .gallery-page .gallery-page-grid .gallery-placeholder-card.gallery-item-6 {
+    aspect-ratio: 0.78 / 1 !important;
+  }
+}
