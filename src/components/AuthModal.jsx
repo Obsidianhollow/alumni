@@ -42,6 +42,10 @@ function AuthModal({
   const [messageType, setMessageType] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [resetStep, setResetStep] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmReset, setConfirmReset] = useState("");
 
   const navigate = useNavigate();
   const isLogin = mode === "login";
@@ -70,6 +74,7 @@ function AuthModal({
     setMessage("");
     setMessageType("");
     setShowPassword(false);
+    setResetStep(false);
   }, [mode]);
 
   if (!isOpen) return null;
@@ -161,16 +166,72 @@ function AuthModal({
     }
   };
 
-  const handleForgotPassword = () => {
-    if (!formData.email.trim()) {
+  const handleForgotPassword = async () => {
+    const email = formData.email.trim();
+
+    if (!email) {
       showFeedback("Please enter your email address first.");
       return;
     }
 
-    showFeedback(
-      "Password reset is not connected yet. Please contact the alumni association.",
-      "error"
-    );
+    try {
+      setLoading(true);
+      const result = await postJson("/api/auth/forgot-password", { email });
+      setOtp("");
+      setNewPassword("");
+      setConfirmReset("");
+      setResetStep(true);
+      showFeedback(result.message, "success");
+    } catch (error) {
+      showFeedback(
+        error instanceof TypeError
+          ? "Unable to connect to the server. Please try again."
+          : error.message
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleReset = async (event) => {
+    event.preventDefault();
+
+    if (!/^\d{6}$/.test(otp.trim())) {
+      showFeedback("Enter the 6-digit code from your email.");
+      return;
+    }
+
+    if (newPassword.length < 8 || newPassword.length > 128) {
+      showFeedback("Password must contain between 8 and 128 characters.");
+      return;
+    }
+
+    if (newPassword !== confirmReset) {
+      showFeedback("Your passwords do not match.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const result = await postJson("/api/auth/reset-password", {
+        email: formData.email.trim(),
+        otp: otp.trim(),
+        password: newPassword,
+      });
+      setResetStep(false);
+      setOtp("");
+      setNewPassword("");
+      setConfirmReset("");
+      showFeedback(result.message, "success");
+    } catch (error) {
+      showFeedback(
+        error instanceof TypeError
+          ? "Unable to connect to the server. Please try again."
+          : error.message
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const switchMode = () => {
@@ -212,19 +273,80 @@ function AuthModal({
           </div>
 
           <h2 id="auth-modal-title">
-            {isLogin
-              ? "Welcome back."
-              : "Join our community."}
+            {resetStep
+              ? "Reset your password."
+              : isLogin
+                ? "Welcome back."
+                : "Join our community."}
           </h2>
 
           <p>
-            {isLogin
-              ? "Sign in to reconnect with your alumni community."
-              : "Create your alumni account and stay connected with your school."}
+            {resetStep
+              ? "Enter the code from your email and choose a new password."
+              : isLogin
+                ? "Sign in to reconnect with your alumni community."
+                : "Create your alumni account and stay connected with your school."}
           </p>
         </div>
 
-        {/* Authentication Form */}
+        {resetStep ? (
+          <form className="auth-form" onSubmit={handleReset} noValidate>
+            <div className="auth-field">
+              <label htmlFor="reset-otp">Email code</label>
+              <input
+                id="reset-otp"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                placeholder="6-digit code"
+                value={otp}
+                onChange={(event) => setOtp(event.target.value)}
+                required
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="reset-password">New password</label>
+              <input
+                id="reset-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                placeholder="At least 8 characters"
+                value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)}
+                required
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="reset-confirm">Confirm password</label>
+              <input
+                id="reset-confirm"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                placeholder="Re-enter your password"
+                value={confirmReset}
+                onChange={(event) => setConfirmReset(event.target.value)}
+                required
+              />
+            </div>
+            {message && (
+              <div
+                className={messageType === "success" ? "auth-success-message" : "auth-error"}
+                role="alert"
+              >
+                {message}
+              </div>
+            )}
+            <button type="submit" className="auth-submit-button" disabled={loading}>
+              {loading ? "Please wait..." : "Update password"}
+            </button>
+            <div className="auth-switch">
+              <button type="button" onClick={() => setResetStep(false)}>
+                Back to sign in
+              </button>
+            </div>
+          </form>
+        ) : (
+        <>
         <form
           className="auth-form"
           onSubmit={handleSubmit}
@@ -398,6 +520,8 @@ function AuthModal({
             {isLogin ? "Sign up" : "Login"}
           </button>
         </div>
+        </>
+        )}
       </div>
     </div>
   );

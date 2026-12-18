@@ -77,6 +77,7 @@ import {
 // =========================================
 
 import MemberRegister from "./pages/MemberRegister.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
 
 // =========================================
 // SCROLL TO TOP
@@ -244,6 +245,11 @@ function App() {
         <Route
           path="/register"
           element={<MemberRegister />}
+        />
+
+        <Route
+          path="/reset-password"
+          element={<ResetPassword />}
         />
 
         {/* =================================
