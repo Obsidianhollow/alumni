@@ -1,16 +1,14 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "../css/Gallery.css";
 
 // =========================================
-// GALLERY DATA - 27 IMAGE BLOCKS
+// GALLERY DATA - 54 EMPTY IMAGE PLACEHOLDERS
 // =========================================
 
-const galleryImages = Array.from({ length: 27 }, (_, index) => ({
+const galleryImages = Array.from({ length: 54 }, (_, index) => ({
   id: index + 1,
-  title: `Memory ${String(index + 1).padStart(2, "0")}`,
-  category: "AGCS MOMENTS",
+  size: `gallery-item-${(index % 12) + 1}`,
 }));
 
 // =========================================
@@ -21,15 +19,10 @@ function GalleryPage() {
   return (
     <main className="gallery-page">
 
-      {/* =====================================
-          01 - HERO SECTION
-      ===================================== */}
-
+      {/* 01 - HERO SECTION */}
       <section className="gallery-hero">
         <div className="gallery-hero-inner">
-
           <div className="gallery-hero-copy">
-
             <span className="gallery-eyebrow">
               ASSEMBLY OF GOD CHURCH SCHOOL
             </span>
@@ -52,23 +45,17 @@ function GalleryPage() {
               <span className="gallery-hero-line"></span>
               <span>THE ALUMNI GALLERY</span>
             </div>
-
           </div>
 
           <div className="gallery-hero-art" aria-hidden="true">
-
             <div className="gallery-art-circle gallery-art-circle-one"></div>
             <div className="gallery-art-circle gallery-art-circle-two"></div>
-
-            <div className="gallery-art-letter">
-              G
-            </div>
+            <div className="gallery-art-letter">G</div>
 
             <div className="gallery-art-caption">
               <span>CAPTURING OUR</span>
               <strong>SHARED LEGACY</strong>
             </div>
-
           </div>
 
           <div className="gallery-hero-index">
@@ -76,25 +63,18 @@ function GalleryPage() {
             <span className="gallery-index-divider"></span>
             <span>OUR MEMORIES</span>
           </div>
-
         </div>
       </section>
 
-      {/* =====================================
-          02 - INTRODUCTION
-      ===================================== */}
-
+      {/* 02 - INTRODUCTION */}
       <section className="gallery-intro">
-
         <div className="gallery-intro-inner">
-
           <div className="gallery-intro-label">
             <span className="gallery-small-line"></span>
             A JOURNEY THROUGH TIME
           </div>
 
           <div className="gallery-intro-content">
-
             <h2>
               Some moments
               <br />
@@ -102,7 +82,6 @@ function GalleryPage() {
             </h2>
 
             <div className="gallery-intro-description">
-
               <p>
                 Every photograph tells a story. From school
                 celebrations and alumni gatherings to
@@ -116,9 +95,7 @@ function GalleryPage() {
                 remind us that no matter where life takes us,
                 we will always be a part of AGCS Haldia.
               </p>
-
             </div>
-
           </div>
 
           <div className="gallery-intro-bottom">
@@ -128,21 +105,13 @@ function GalleryPage() {
             <span className="gallery-intro-dot"></span>
             <span>CONNECTIONS</span>
           </div>
-
         </div>
-
       </section>
 
-      {/* =====================================
-          03 - GALLERY COLLECTION
-      ===================================== */}
-
+      {/* 03 - GALLERY COLLECTION */}
       <section className="gallery-collection" id="gallery-collection">
-
         <div className="gallery-collection-inner">
-
           <div className="gallery-section-heading">
-
             <div>
               <span className="gallery-section-kicker">
                 EVERY PICTURE HAS A STORY
@@ -160,74 +129,32 @@ function GalleryPage() {
               school community special. More memories
               will be added as our journey continues.
             </p>
-
           </div>
 
-          {/* GALLERY GRID */}
-
+          {/* 54 EMPTY MASONRY IMAGE BLOCKS */}
           <div className="gallery-page-grid">
-
             {galleryImages.map((image) => (
-
               <article
-                className="gallery-placeholder-card"
+                className={`gallery-placeholder-card ${image.size}`}
                 key={image.id}
+                aria-label={`Gallery image placeholder ${image.id}`}
               >
-
-                <div className="gallery-placeholder-image">
-
-                  <span className="gallery-image-number">
-                    {String(image.id).padStart(2, "0")}
-                  </span>
-
-                  <div className="gallery-placeholder-mark">
-                    <span>+</span>
-                  </div>
-
-                  <span className="gallery-image-label">
-                    IMAGE COMING SOON
-                  </span>
-
-                </div>
-
-                <div className="gallery-placeholder-details">
-
-                  <div>
-                    <span>{image.category}</span>
-                    <h3>{image.title}</h3>
-                  </div>
-
-                  <span className="gallery-placeholder-arrow">
-                    ↗
-                  </span>
-
-                </div>
-
+                <div className="gallery-placeholder-image"></div>
               </article>
-
             ))}
-
           </div>
 
           <div className="gallery-grid-footer">
-            <span>27 MOMENTS</span>
+            <span>54 MOMENTS</span>
             <span>MORE MEMORIES COMING SOON</span>
           </div>
-
         </div>
-
       </section>
 
-      {/* =====================================
-          04 - LEGACY SECTION
-      ===================================== */}
-
+      {/* 04 - LEGACY SECTION */}
       <section className="gallery-legacy">
-
         <div className="gallery-legacy-inner">
-
           <div className="gallery-legacy-copy">
-
             <span className="gallery-section-kicker">
               MORE THAN JUST PHOTOGRAPHS
             </span>
@@ -245,18 +172,14 @@ function GalleryPage() {
               but the friendships, experiences and memories
               they represent continue to live with us.
             </p>
-
           </div>
 
           <div className="gallery-legacy-values">
-
             <div className="gallery-value">
               <span>01</span>
               <div>
                 <h3>Remember</h3>
-                <p>
-                  Celebrate the experiences that shaped us.
-                </p>
+                <p>Celebrate the experiences that shaped us.</p>
               </div>
             </div>
 
@@ -264,9 +187,7 @@ function GalleryPage() {
               <span>02</span>
               <div>
                 <h3>Reconnect</h3>
-                <p>
-                  Rediscover the people and places we cherish.
-                </p>
+                <p>Rediscover the people and places we cherish.</p>
               </div>
             </div>
 
@@ -274,28 +195,17 @@ function GalleryPage() {
               <span>03</span>
               <div>
                 <h3>Relive</h3>
-                <p>
-                  Keep our shared memories alive for generations.
-                </p>
+                <p>Keep our shared memories alive for generations.</p>
               </div>
             </div>
-
           </div>
-
         </div>
-
       </section>
 
-      {/* =====================================
-          05 - CALL TO ACTION
-      ===================================== */}
-
+      {/* 05 - CALL TO ACTION */}
       <section className="gallery-cta">
-
         <div className="gallery-cta-inner">
-
           <div>
-
             <span className="gallery-section-kicker">
               YOUR STORY BELONGS HERE
             </span>
@@ -311,19 +221,13 @@ function GalleryPage() {
               and become a part of the next chapter of our
               community.
             </p>
-
           </div>
 
-          <Link
-            to="/membership"
-            className="gallery-cta-link"
-          >
+          <Link to="/membership" className="gallery-cta-link">
             Explore Membership
             <span>↗</span>
           </Link>
-
         </div>
-
       </section>
 
     </main>

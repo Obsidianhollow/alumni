@@ -606,7 +606,7 @@
 .core-card-content h3 {
   margin: 0 0 9px;
   color: var(--core-navy);
-  font-family: "Cloister Black", serif;
+  font-family: inherit;
   font-size: 21px;
   line-height: 1.35;
   letter-spacing: 0;

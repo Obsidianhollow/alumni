@@ -7,39 +7,41 @@ import "../css/FoundingMember.css";
 // FOUNDING MEMBERS DATA
 // =========================================
 
+
 const foundingMembers = [
   {
     name: "Mr. Sankhasubha Roy",
-    designation: "President (Ex-Officio)",
+    designation: "President (Ex-officio)",
     department: "Alumni Association",
-    image: "/images/committee/member-01.jpg",
+    image: "/Hero%20images/committee/001.jpg",
     featured: true,
   },
   {
     name: "Dr. Santanu Maity",
     designation: "Secretary",
     department: "Alumni Association",
-    image: "/images/committee/member-02.jpg",
+    image: "/Hero%20images/committee/002.JPG",
   },
   {
     name: "Mr. Saurav Samanta",
     designation: "Founding Member",
     department: "Alumni Association",
-    image: "/images/committee/member-03.jpg",
+    image: "/Hero%20images/committee/003.jpeg",
   },
   {
     name: "Mrs. Payel Panda Pandit",
     designation: "Founding Member",
     department: "Alumni Association",
-    image: "/images/committee/member-04.jpg",
+    image: "/Hero%20images/committee/004.png",
   },
   {
     name: "Mr. Sayantan Pandit",
     designation: "Founding Member",
     department: "Alumni Association",
-    image: "/images/committee/member-05.jpg",
+    image: "/Hero%20images/committee/005.png",
   },
 ];
+
 
 // =========================================
 // FOUNDING MEMBER PAGE

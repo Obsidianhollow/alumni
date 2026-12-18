@@ -411,27 +411,36 @@
 }
 
 .founder-designation {
-  display: inline-block;
+  display: block;
+  margin-bottom: 8px;
   color: var(--founders-burgundy);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.3px;
-  line-height: 1.6;
+  line-height: 1.3;
   text-transform: uppercase;
 }
 
 .founder-card-details h3 {
+  display: block;
+  width: 100%;
   margin: 12px 0 8px;
   color: var(--founders-navy);
+  font-family: "Cloister Black", serif;
   font-size: 22px;
   line-height: 1.3;
-  letter-spacing: -0.5px;
+  letter-spacing: 0;
+  font-weight: 400;
+  transform: none;
+  text-align: left;
+  overflow-wrap: break-word;
 }
 
 .founder-card-details > p {
   margin: 0;
   color: var(--founders-muted);
   font-size: 12px;
+  line-height: 1.3;
 }
 
 .founder-card-footer {
@@ -516,7 +525,7 @@
   margin: 0;
   color: #f0dce0;
   font-size: 14px;
-  line-height: 1.95;
+  line-height: 1.3;
 }
 
 /* LEGACY VALUES */
@@ -554,7 +563,7 @@
   margin: 0;
   color: #f0dce0;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.3;
 }
 
 /* =========================================
@@ -595,7 +604,7 @@
   margin: 0;
   color: #d1d9dc;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 1.3;
 }
 
 .founders-cta-link {
