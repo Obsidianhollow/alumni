@@ -10,7 +10,7 @@ import "../css/CoreCommitteeMembers.css";
 const committeeData = [
   {
     id: 1,
-    name: "Samual Das",
+    name: "Mr. Samual Das",
     role: "President (Ex-Officio)",
     category: "Office Bearers",
     image: "/Hero%20images/committee/CC1.jpeg",
@@ -31,24 +31,24 @@ const committeeData = [
   },
   {
     id: 4,
-    name: "Ria Nandi",
+    name: "Ms. Ria Nandi",
     role: "Joint Secretary",
     category: "Office Bearers",
     image: "/Hero%20images/committee/CC4.jpeg",
   },
   {
     id: 5,
-    name: "Mrs. Payel Panda Pandit",
+    name: "Ms. Payel Panda Pandit",
     role: "Convener",
     category: "Office Bearers",
     image: "/Hero%20images/committee/004.png",
   },
   {
     id: 6,
-    name: "Mrs. Smaranika Bhattacharyya",
+    name: "Ms. Smaranika Bhattacharyya",
     role: "Joint Convener",
     category: "Office Bearers",
-    image: "/Hero%20images/committee/00.png",
+    image: "/Hero%20images/committee/CC6.jpeg",
   },
   {
     id: 7,
@@ -62,14 +62,14 @@ const committeeData = [
     name: "Mr. Sayantan Pandit",
     role: "Member",
     category: "Members",
-    image: "/Hero%20images/committee/005.png",
+    image: "/Hero%20images/committee/00.png",
   },
   {
     id: 9,
-    name: "Mrs. Jaya Das",
+    name: "Ms. Jaya Das",
     role: "Member",
     category: "Members",
-    image: "/Hero%20images/committee/00.png",
+    image: "/Hero%20images/committee/CC9.jpeg",
   },
   {
     id: 10,
@@ -90,7 +90,7 @@ const committeeData = [
     name: "Ms. Eliza Nelson Bera",
     role: "Member",
     category: "Members",
-    image: "/Hero%20images/committee/CC12.JPG",
+    image: "/Hero%20images/committee/CC12.jpeg",
   },{
     id: 13,
     name: "Mr. Biswajit Bera",

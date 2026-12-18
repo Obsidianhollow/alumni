@@ -424,7 +424,7 @@ function About() {
             <div className="about-mission-image-frame">
 
               <img
-                src="/images/mission-statement.jpg"
+                src="/images/mission-statement.png"
                 alt="AAACGS Alumni Association Mission Statement"
                 className="about-mission-image"
                 loading="lazy"
